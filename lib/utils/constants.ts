@@ -1,6 +1,12 @@
 // lib/utils/constants.ts
 // Shared constants: chart colors, routes, nav items
 
+import type { LucideIcon } from 'lucide-react'
+import {
+  LayoutDashboard, Plane, Building2, CreditCard,
+  ShieldCheck, FileText, Settings,
+} from 'lucide-react'
+
 export const CHART_COLORS = {
   primary:      '#1F4842',   // forest — main spend series
   secondary:    '#BCF49D',   // parrot — budget / comparison / positive
@@ -48,11 +54,6 @@ export const ROUTES = {
 } as const
 
 // ─── Navigation items ──────────────────────────────────────────────────────────
-import type { LucideIcon } from 'lucide-react'
-import {
-  LayoutDashboard, Plane, Building2, CreditCard,
-  ShieldCheck, FileText, Settings,
-} from 'lucide-react'
 
 export interface NavItem {
   id: string
