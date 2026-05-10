@@ -4,6 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ── shadcn / Radix Nova theme mappings ───────────────────────────────── */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -46,8 +47,13 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Triponomics font families (referenced from next/font CSS vars) */
+  --font-display: var(--font-sora);
+  --font-body:    var(--font-dm-sans);
 }
 
+/* ── shadcn CSS variable values ───────────────────────────────────────── */
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -126,5 +132,49 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* ── Triponomics brand design tokens ──────────────────────────────────── */
+/*
+  All brand colors are defined here as Tailwind theme tokens.
+  Usage:  text-forest  bg-sage  text-parrot  border-sage-border  etc.
+  Never use inline hex values or inline style={{ color: '...' }} in components.
+*/
+@theme {
+  /* Core brand palette */
+  --color-forest:        #1F4842;   /* primary: headings, active nav, CTAs */
+  --color-sage:          #ECF4E9;   /* canvas: page bg, sidebar bg         */
+  --color-parrot:        #BCF49D;   /* accent: positive trends, highlights  */
+
+  /* Text scale */
+  --color-sage-mid:      #5A7A6E;   /* secondary text: labels, descriptions */
+  --color-sage-muted:    #8FA89F;   /* muted text: placeholders, timestamps */
+
+  /* Surface scale */
+  --color-sage-elevated: #F5FAF2;   /* hover rows, input focus bg           */
+  --color-sage-border:   #DDE8D8;   /* card borders, table lines, dividers  */
+
+  /* Semantic danger (form errors) */
+  --color-danger:        #F87171;
+  --color-danger-subtle: #FEE2E2;
+  --color-danger-text:   #991B1B;
+
+  /* Chart accent */
+  --color-chart-primary: #1F4842;
+  --color-chart-accent:  #BCF49D;
+
+  /* Box shadows */
+  --shadow-card:  0 1px 4px rgb(31 72 66 / 0.06), 0 4px 16px rgb(31 72 66 / 0.04);
+  --shadow-card-hover: 0 4px 20px rgb(31 72 66 / 0.10);
+  --shadow-auth:  0 4px 32px rgb(31 72 66 / 0.10), 0 1px 4px rgb(31 72 66 / 0.06);
+}
+
+/* ── Custom utilities ─────────────────────────────────────────────────── */
+@layer utilities {
+  /* Dot-grid texture used on the auth form background */
+  .dot-grid {
+    background-image: radial-gradient(circle, #DDE8D8 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 }
