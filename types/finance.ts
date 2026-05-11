@@ -3,28 +3,27 @@
 // ─── Shared ───────────────────────────────────────────────────────────────────
 
 export interface FinanceKPI {
-  id:         string
-  label:      string
-  value:      string
-  raw:        number
-  delta?:     number
+  id:          string
+  label:       string
+  value:       string
+  raw:         number
+  delta?:      number
   deltaLabel?: string
-  deltaType?: 'percent' | 'share'
-  sublabel?:  string
-  note?:      string      // e.g. "data gap" callout
+  deltaType?:  'percent' | 'share'
+  sublabel?:   string
+  note?:       string
 }
 
 // ─── Page 4.1 — Spend Summary ─────────────────────────────────────────────────
 
 export interface SpendTrendPoint {
   month:       string
-  airOriginal: number   // in Lakhs
+  airOriginal: number
   airReissue:  number
   hotel:       number
-  refund:      number   // positive — shown as deduction line
+  refund:      number
 }
 
-// Sankey node / link types
 export interface SankeyNode {
   id:    string
   label: string
@@ -34,7 +33,7 @@ export interface SankeyNode {
 export interface SankeyLink {
   source: string
   target: string
-  value:  number   // in Lakhs
+  value:  number
 }
 
 export interface SpendSankeyData {
@@ -43,46 +42,127 @@ export interface SpendSankeyData {
 }
 
 export interface DomIntMonthPoint {
-  month:  string
-  dom:    number   // Lakhs
-  intl:   number
+  month: string
+  dom:   number
+  intl:  number
 }
 
 export interface BUFunctionItem {
   name:  string
-  spend: number   // Lakhs
+  spend: number
 }
 
 export interface ReissueMonthPoint {
-  month:   string
-  count:   number
+  month:      string
+  count:      number
   valueLakhs: number
 }
 
 export interface ReissueBURow {
   bu:            string
   reissueCount:  number
-  value:         number   // Lakhs
-  pctOfOriginal: number   // %
+  value:         number
+  pctOfOriginal: number
 }
 
 export interface SpendSummaryData {
-  kpis:         FinanceKPI[]
-  spendTrend:   SpendTrendPoint[]
-  sankey:       SpendSankeyData
+  kpis:        FinanceKPI[]
+  spendTrend:  SpendTrendPoint[]
+  sankey:      SpendSankeyData
   domInt: {
-    domAir:     number
-    intAir:     number
-    domHotel:   number
-    intHotel:   number
-    monthly:    DomIntMonthPoint[]
+    domAir:    number
+    intAir:    number
+    domHotel:  number
+    intHotel:  number
+    monthly:   DomIntMonthPoint[]
   }
   byBUFunction: BUFunctionItem[]
   reissue: {
-    totalValue:    number   // Lakhs
-    totalCount:    number
-    avgCost:       number   // INR per reissue
-    monthly:       ReissueMonthPoint[]
-    byBU:          ReissueBURow[]
+    totalValue: number
+    totalCount: number
+    avgCost:    number
+    monthly:    ReissueMonthPoint[]
+    byBU:       ReissueBURow[]
+  }
+}
+
+// ─── Page 4.2 — Refunds & Cancellations ──────────────────────────────────────
+
+export interface RefundKPI {
+  id:        string
+  label:     string
+  value:     string
+  raw:       number
+  severity?: 'normal' | 'amber' | 'red'
+  sublabel?: string
+  note?:     string
+}
+
+export interface RefundMonthPoint {
+  month:      string
+  count:      number
+  valueLakhs: number
+}
+
+export interface RefundByAirlineRow {
+  airline:     string
+  refundCount: number
+  valueLakhs:  number
+  refundRate:  number  // % of that airline's original tickets
+}
+
+export interface RefundBySegmentPoint {
+  month:    string
+  domRate:  number
+  intlRate: number
+}
+
+export interface RefundByBURow {
+  bu:            string
+  originalCount: number
+  refundCount:   number
+  refundRate:    number
+  valueLakhs:    number
+  penaltyLakhs:  number
+  netRecovery:   number
+  reissueCount:  number
+}
+
+export interface TopCancellerRow {
+  rank:          number
+  name:          string
+  bu:            string
+  cancellations: number
+  cancelRate:    number
+  valueLakhs:    number
+  penaltyLakhs:  number
+  corpPct:       number
+}
+
+export interface CreditNoteRow {
+  airline:      string
+  pendingCount: number
+  oldestDate:   string
+  pendingValue: number
+}
+
+export interface RefundsCancellationsData {
+  kpis:               RefundKPI[]
+  monthly:            RefundMonthPoint[]
+  cancellationSankey: SpendSankeyData
+  byAirline:          RefundByAirlineRow[]
+  bySegment: {
+    domCount:  number
+    domValue:  number
+    intlCount: number
+    intlValue: number
+    monthly:   RefundBySegmentPoint[]
+  }
+  byBU:          RefundByBURow[]
+  topCancellers: TopCancellerRow[]
+  creditNotes: {
+    avgDaysToNote: number
+    pendingCount:  number
+    byAirline:     CreditNoteRow[]
   }
 }
