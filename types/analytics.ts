@@ -331,3 +331,157 @@ export interface AirSupplierData {
   isLoading:           boolean
   isError:             boolean
 }
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// Hotel Analytics — Page 3.1 Spend Overview
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Section B — Monthly spend + nights trend
+export interface HotelMonthlyPoint {
+  month:         string
+  domestic:      number   // ₹L (lakh)
+  international: number   // ₹L
+  nights:        number   // total nights
+  priorYear:     number   // ₹L prior year total
+}
+
+// Section C Left — Spend by BU
+export interface HotelBUItem {
+  name:       string
+  spend:      number   // ₹L
+  bookings:   number
+  corpPct:    number   // 0–100
+}
+
+// Section C Right — Booking mode
+export interface HotelBookingModePoint {
+  month:   string
+  online:  number   // booking count
+  offline: number
+}
+
+export interface HotelBookingModeSummary {
+  onlineCount:  number
+  offlineCount: number
+  onlinePct:    number
+  offlinePct:   number
+  trend:        HotelBookingModePoint[]
+}
+
+// Section D Left — Star category treemap
+export interface HotelStarItem {
+  name:      string    // '5 Star' | '4 Star' | '3 Star' | 'Guest House'
+  bookings:  number
+  spend:     number    // ₹L
+  spendPct:  number    // % of total
+  nights:    number
+}
+
+// Section D Right — Corp vs Retail trend (reuses CorpRetailPoint shape)
+// (already defined as CorpRetailPoint in air types — reuse)
+
+// Section E Left — Advance purchase histogram (reuses APBucket — already defined)
+
+// Section E Right — Payment mode + booking term
+export interface HotelPaymentItem {
+  name:  string
+  count: number
+}
+
+export interface HotelBookingTermItem {
+  name:  string
+  count: number
+}
+
+// Hotel Spend page hook return
+export interface HotelSpendData {
+  kpis:          KPICardData[]
+  monthlyTrend:  HotelMonthlyPoint[]
+  byBU:          HotelBUItem[]
+  bookingMode:   HotelBookingModeSummary
+  starCategory:  HotelStarItem[]
+  corpRetail:    CorpRetailPoint[]   // reuse air type — same shape
+  apBuckets:     APBucket[]         // reuse air type — same shape
+  paymentMode:   HotelPaymentItem[]
+  bookingTerm:   HotelBookingTermItem[]
+  isLoading:     boolean
+  isError:       boolean
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// Hotel Analytics — Page 3.2 Property Intelligence
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Section B — Hotel chain ranking
+export interface HotelChainVolumeItem {
+  name:      string
+  bookings:  number
+  spendL:    number   // ₹ lakh
+  corpPct:   number   // 0–100
+}
+
+export interface HotelChainARRItem {
+  name:    string
+  arr:     number    // ₹ per night (spend/nights)
+  nights:  number
+}
+
+// Section C — Star category deep-dive (grouped metrics)
+export interface HotelStarDeepItem {
+  name:      string   // '5 Star' | '4 Star' | '3 Star' | 'Guest House'
+  bookings:  number
+  nights:    number
+  spendL:    number   // ₹ lakh
+  arr:       number   // ₹/night
+}
+
+// Section D — Property detail table
+export interface HotelPropertyRow {
+  name:           string
+  chain:          string
+  subChain:       string
+  city:           string
+  country:        string
+  star:           '5 Star' | '4 Star' | '3 Star' | 'Guest House'
+  bookings:       number
+  nights:         number
+  spendL:         number   // ₹ lakh
+  arr:            number   // ₹/night
+  corpPct:        number   // 0–100
+  avgAdvanceDays: number
+}
+
+// Section E — Sub-chain + Accommodation type
+export interface HotelSubChainItem {
+  name:      string
+  bookings:  number
+  spendL:    number
+}
+
+export interface HotelAccomTypeItem {
+  name:      string
+  bookings:  number
+  spendL:    number
+}
+
+// Section F — ARR vs AP scatter
+export interface HotelARRScatterPoint {
+  advanceDays: number   // X
+  arr:         number   // Y (₹/night)
+  isCorporate: boolean  // colour
+  city:        string   // tooltip
+}
+
+// Hook return shape
+export interface HotelPropertyData {
+  kpis:          KPICardData[]
+  chainVolume:   HotelChainVolumeItem[]
+  chainARR:      HotelChainARRItem[]
+  starDeep:      HotelStarDeepItem[]
+  properties:    HotelPropertyRow[]
+  subChains:     HotelSubChainItem[]
+  accomTypes:    HotelAccomTypeItem[]
+  arrScatter:    HotelARRScatterPoint[]
+  isLoading:     boolean
+  isError:       boolean
+}
