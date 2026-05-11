@@ -26,12 +26,26 @@ import {
   airNonCompliant,
   airAPBuckets,
   TRAVELLER_POLICY_THRESHOLD_DAYS,
+  // Page 2.4 — Airline & Supplier
+  airSupplierKPIs,
+  airPreferredUtilPct,
+  airPreferredUtilTrend,
+  airAirlineByVolume,
+  airAirlineBySpend,
+  airAirlineDetail,
+  airAirlineCorpRetail,
+  airFscLccSpend,
+  airFscLccByRoute,
+  airCo2ByBu,
+  airCo2Monthly,
+  airTotalCo2Kg,
 } from '@/lib/mock/air.mock'
 
 import type {
   AirSpendData,
   AirRoutesData,
   AirTravellerData,
+  AirSupplierData,
   KPICardData,
 } from '@/types/analytics'
 
@@ -83,5 +97,24 @@ export function useAirTraveller(): AirTravellerData {
     policyThresholdDays: TRAVELLER_POLICY_THRESHOLD_DAYS,
     isLoading:           false,
     isError:             false,
+  }
+}
+
+export function useAirSupplier(): AirSupplierData {
+  return {
+    kpis:               airSupplierKPIs,
+    preferredUtilPct:   airPreferredUtilPct,
+    preferredUtilTrend: airPreferredUtilTrend,
+    airlineByVolume:    airAirlineByVolume,
+    airlineBySpend:     airAirlineBySpend,
+    airlineDetail:      airAirlineDetail,
+    airlineCorpRetail:  airAirlineCorpRetail,
+    fscLccSpend:        airFscLccSpend,
+    fscLccByRoute:      airFscLccByRoute,
+    co2ByBu:            airCo2ByBu,
+    co2Monthly:         airCo2Monthly,
+    totalCo2Kg:         airTotalCo2Kg,
+    isLoading:          false,
+    isError:            false,
   }
 }

@@ -245,3 +245,89 @@ export interface AirTravellerData {
   isLoading:          boolean
   isError:            boolean
 }
+
+// ─── Air Airline & Supplier (Page 2.4) ────────────────────────────────────────
+
+// Section C — Airline ranking
+export interface AirlineVolumeItem {
+  name:        string
+  tickets:     number
+  preferred:   boolean   // corp fare majority → drives bar colour
+}
+
+export interface AirlineSpendItem {
+  name:    string
+  spend:   number   // ₹Cr
+  pct:     number   // % of total spend
+}
+
+// Section D — Airline detail table
+export interface AirlineDetailRow {
+  name:           string
+  type:           'FSC' | 'LCC'
+  alliance:       string      // 'Star Alliance' | 'oneworld' | 'SkyTeam' | 'None'
+  preferred:      boolean
+  tickets:        number
+  totalSpendCr:   number
+  walletSharePct: number
+  avgATP:         number      // ₹
+  corpFarePct:    number      // 0–100
+  avgAdvanceDays: number
+  refundRatePct:  number      // 0–100
+}
+
+// Section E — Corp vs Retail grouped bars
+export interface AirlineCorpRetailItem {
+  name:   string
+  corp:   number   // ₹Cr
+  retail: number   // ₹Cr
+}
+
+// Section F — FSC/LCC monthly spend (reuses FSCLCCPoint shape but spend not count)
+export interface FscLccSpendPoint {
+  month: string
+  fsc:   number   // spend ₹Cr
+  lcc:   number   // spend ₹Cr
+}
+
+// Section F Right — FSC/LCC stacked by route
+export interface FscLccRoutePoint {
+  route:  string
+  fsc:    number   // ₹Cr
+  lcc:    number   // ₹Cr
+}
+
+// Section G — CO₂
+export interface Co2ByBuItem {
+  name:   string
+  co2Kg:  number
+}
+
+export interface Co2MonthlyPoint {
+  month:  string
+  co2Kg:  number
+}
+
+// Section B — preferred utilisation monthly trend
+export interface PreferredUtilPoint {
+  month:   string
+  corpPct: number   // 0–100
+}
+
+// Hook return shape
+export interface AirSupplierData {
+  kpis:                KPICardData[]
+  preferredUtilPct:    number
+  preferredUtilTrend:  PreferredUtilPoint[]
+  airlineByVolume:     AirlineVolumeItem[]
+  airlineBySpend:      AirlineSpendItem[]
+  airlineDetail:       AirlineDetailRow[]
+  airlineCorpRetail:   AirlineCorpRetailItem[]
+  fscLccSpend:         FscLccSpendPoint[]
+  fscLccByRoute:       FscLccRoutePoint[]
+  co2ByBu:             Co2ByBuItem[]
+  co2Monthly:          Co2MonthlyPoint[]
+  totalCo2Kg:          number
+  isLoading:           boolean
+  isError:             boolean
+}

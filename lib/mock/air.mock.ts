@@ -33,6 +33,16 @@ import type {
   ComplianceBubble,
   NonCompliantTraveller,
   APBucket,
+  // Page 2.4 — Airline & Supplier
+  AirlineVolumeItem,
+  AirlineSpendItem,
+  AirlineDetailRow,
+  AirlineCorpRetailItem,
+  FscLccSpendPoint,
+  FscLccRoutePoint,
+  Co2ByBuItem,
+  Co2MonthlyPoint,
+  PreferredUtilPoint,
 } from '@/types/analytics'
 
 // ─── Section A — KPI Row ─────────────────────────────────────────────────────
@@ -545,4 +555,188 @@ export const airAPBuckets: APBucket[] = [
   { bucket: '15–21',     count: 2840, isPolicy: true  },
   { bucket: '22–30',     count: 1960, isPolicy: true  },
   { bucket: '30+ days',  count: 1813, isPolicy: true  },
+]
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// §Page 2.4 — Airline & Supplier
+// Real data: IndiGo 5,593 | Air Vistara 4,104 | SpiceJet 2,260 | Air India 1,401
+//            Go First 1,012 | Singapore 525 | Emirates 466 | British Airways 443
+//            Corp fare: 82% | FSC: 51% | LCC: 49%
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// ─── Section A — KPI Row (5 cards) ───────────────────────────────────────────
+
+export const airSupplierKPIs: KPICardData[] = [
+  {
+    id:         'preferred-utilisation',
+    label:      'Preferred Utilisation',
+    value:      '82%',
+    delta:      -3,
+    deltaLabel: 'vs prior period',
+    deltaType:  'percent',
+    sublabel:   'Target: 85% corp fare',
+  },
+  {
+    id:       'non-preferred-spend',
+    label:    'Non-Preferred Spend',
+    value:    '₹15.2Cr',
+    sublabel: 'Retail fare · 18% of total',
+  },
+  {
+    id:       'top-airline',
+    label:    'Top Airline',
+    value:    'IndiGo',
+    sublabel: '5,593 tickets · 31% of volume',
+  },
+  {
+    id:        'fsc-share',
+    label:     'FSC Share',
+    value:     '51%',
+    delta:     +2,
+    deltaLabel: 'vs prior period',
+    deltaType:  'percent',
+    sublabel:  '8,510 tickets',
+  },
+  {
+    id:        'lcc-share',
+    label:     'LCC Share',
+    value:     '49%',
+    delta:     -2,
+    deltaLabel: 'vs prior period',
+    deltaType:  'percent',
+    sublabel:  '8,209 tickets',
+  },
+]
+
+// ─── Section B — Preferred utilisation monthly trend ─────────────────────────
+
+export const airPreferredUtilPct = 82
+
+export const airPreferredUtilTrend: PreferredUtilPoint[] = [
+  { month: "Jan '23", corpPct: 79 },
+  { month: "Feb '23", corpPct: 80 },
+  { month: "Mar '23", corpPct: 78 },
+  { month: "Apr '23", corpPct: 81 },
+  { month: "May '23", corpPct: 83 },
+  { month: "Jun '23", corpPct: 82 },
+  { month: "Jul '23", corpPct: 80 },
+  { month: "Aug '23", corpPct: 84 },
+  { month: "Sep '23", corpPct: 82 },
+  { month: "Oct '23", corpPct: 83 },
+  { month: "Nov '23", corpPct: 85 },
+  { month: "Dec '23", corpPct: 82 },
+]
+
+// ─── Section C — Airline by Volume ───────────────────────────────────────────
+
+export const airAirlineByVolume: AirlineVolumeItem[] = [
+  { name: 'IndiGo',          tickets: 5593, preferred: true  },
+  { name: 'Air Vistara',     tickets: 4104, preferred: true  },
+  { name: 'SpiceJet',        tickets: 2260, preferred: true  },
+  { name: 'Air India',       tickets: 1401, preferred: true  },
+  { name: 'Go First',        tickets: 1012, preferred: false },
+  { name: 'Singapore',       tickets:  525, preferred: true  },
+  { name: 'Emirates',        tickets:  466, preferred: false },
+  { name: 'British Airways', tickets:  443, preferred: true  },
+]
+
+// ─── Section C — Airline by Spend ────────────────────────────────────────────
+
+export const airAirlineBySpend: AirlineSpendItem[] = [
+  { name: 'Air Vistara',     spend: 24.8, pct: 29.5 },
+  { name: 'Air India',       spend: 18.6, pct: 22.1 },
+  { name: 'British Airways', spend: 12.4, pct: 14.7 },
+  { name: 'Singapore',       spend:  9.8, pct: 11.6 },
+  { name: 'IndiGo',          spend:  9.2, pct: 10.9 },
+  { name: 'Emirates',        spend:  5.8, pct:  6.9 },
+  { name: 'SpiceJet',        spend:  3.1, pct:  3.7 },
+  { name: 'Go First',        spend:  0.5, pct:  0.6 },
+]
+
+// ─── Section D — Airline Detail Table ────────────────────────────────────────
+
+export const airAirlineDetail: AirlineDetailRow[] = [
+  { name: 'IndiGo',          type: 'LCC', alliance: 'None',         preferred: true,  tickets: 5593, totalSpendCr:  9.2, walletSharePct: 10.9, avgATP: 16448, corpFarePct: 91, avgAdvanceDays:  8.2, refundRatePct:  6.1 },
+  { name: 'Air Vistara',     type: 'FSC', alliance: 'Star Alliance', preferred: true,  tickets: 4104, totalSpendCr: 24.8, walletSharePct: 29.5, avgATP: 60428, corpFarePct: 88, avgAdvanceDays:  9.4, refundRatePct:  4.8 },
+  { name: 'SpiceJet',        type: 'LCC', alliance: 'None',         preferred: true,  tickets: 2260, totalSpendCr:  3.1, walletSharePct:  3.7, avgATP: 13717, corpFarePct: 74, avgAdvanceDays:  6.1, refundRatePct: 11.2 },
+  { name: 'Air India',       type: 'FSC', alliance: 'Star Alliance', preferred: true,  tickets: 1401, totalSpendCr: 18.6, walletSharePct: 22.1, avgATP: 132762, corpFarePct: 86, avgAdvanceDays: 10.2, refundRatePct:  5.4 },
+  { name: 'Go First',        type: 'LCC', alliance: 'None',         preferred: false, tickets: 1012, totalSpendCr:  0.5, walletSharePct:  0.6, avgATP:  4941, corpFarePct: 42, avgAdvanceDays:  3.8, refundRatePct: 22.6 },
+  { name: 'Singapore',       type: 'FSC', alliance: 'Star Alliance', preferred: true,  tickets:  525, totalSpendCr:  9.8, walletSharePct: 11.6, avgATP: 186667, corpFarePct: 94, avgAdvanceDays: 14.8, refundRatePct:  2.9 },
+  { name: 'Emirates',        type: 'FSC', alliance: 'None',         preferred: false, tickets:  466, totalSpendCr:  5.8, walletSharePct:  6.9, avgATP: 124464, corpFarePct: 58, avgAdvanceDays:  7.2, refundRatePct:  8.4 },
+  { name: 'British Airways', type: 'FSC', alliance: 'oneworld',     preferred: true,  tickets:  443, totalSpendCr: 12.4, walletSharePct: 14.7, avgATP: 279909, corpFarePct: 91, avgAdvanceDays: 16.1, refundRatePct:  3.2 },
+]
+
+// ─── Section E — Corp vs Retail by Airline ────────────────────────────────────
+
+export const airAirlineCorpRetail: AirlineCorpRetailItem[] = [
+  { name: 'Air Vistara',     corp: 21.8, retail: 3.0 },
+  { name: 'Air India',       corp: 16.0, retail: 2.6 },
+  { name: 'British Airways', corp: 11.3, retail: 1.1 },
+  { name: 'Singapore',       corp:  9.2, retail: 0.6 },
+  { name: 'IndiGo',          corp:  8.4, retail: 0.8 },
+  { name: 'Emirates',        corp:  3.4, retail: 2.4 },
+  { name: 'SpiceJet',        corp:  2.3, retail: 0.8 },
+  { name: 'Go First',        corp:  0.2, retail: 0.3 },
+]
+
+// ─── Section F — FSC vs LCC spend over time ──────────────────────────────────
+
+export const airFscLccSpend: FscLccSpendPoint[] = [
+  { month: "Jan '23", fsc: 3.2, lcc: 1.8 },
+  { month: "Feb '23", fsc: 3.0, lcc: 1.7 },
+  { month: "Mar '23", fsc: 3.6, lcc: 2.1 },
+  { month: "Apr '23", fsc: 3.4, lcc: 2.0 },
+  { month: "May '23", fsc: 3.1, lcc: 1.9 },
+  { month: "Jun '23", fsc: 2.8, lcc: 1.6 },
+  { month: "Jul '23", fsc: 3.0, lcc: 1.8 },
+  { month: "Aug '23", fsc: 2.9, lcc: 1.7 },
+  { month: "Sep '23", fsc: 3.3, lcc: 1.9 },
+  { month: "Oct '23", fsc: 3.6, lcc: 2.2 },
+  { month: "Nov '23", fsc: 3.4, lcc: 2.1 },
+  { month: "Dec '23", fsc: 3.9, lcc: 2.4 },
+]
+
+// ─── Section F Right — FSC vs LCC by Route ───────────────────────────────────
+
+export const airFscLccByRoute: FscLccRoutePoint[] = [
+  { route: 'DEL–BOM', fsc: 2.8, lcc: 5.6 },
+  { route: 'BOM–MAA', fsc: 3.4, lcc: 4.2 },
+  { route: 'BOM–BLR', fsc: 2.6, lcc: 3.8 },
+  { route: 'DEL–PNQ', fsc: 1.8, lcc: 3.2 },
+  { route: 'PNQ–MAA', fsc: 1.6, lcc: 2.8 },
+  { route: 'DEL–SIN', fsc: 4.2, lcc: 0.4 },
+  { route: 'BOM–DXB', fsc: 3.8, lcc: 0.2 },
+  { route: 'DEL–LHR', fsc: 5.6, lcc: 0.0 },
+  { route: 'BOM–LHR', fsc: 4.4, lcc: 0.0 },
+  { route: 'DEL–DXB', fsc: 2.8, lcc: 0.6 },
+]
+
+// ─── Section G — CO₂ Emissions ───────────────────────────────────────────────
+
+export const airTotalCo2Kg = 18_240_000   // 18,240 tonnes · 85% data coverage
+
+export const airCo2ByBu: Co2ByBuItem[] = [
+  { name: 'ABC Services Ltd', co2Kg: 4_820_000 },
+  { name: 'Global Tech Pvt',  co2Kg: 3_640_000 },
+  { name: 'Mfg Division',     co2Kg: 2_980_000 },
+  { name: 'Sales North',      co2Kg: 2_410_000 },
+  { name: 'Sales South',      co2Kg: 1_980_000 },
+  { name: 'Finance & Ops',    co2Kg: 1_240_000 },
+  { name: 'R&D',              co2Kg:   820_000 },
+  { name: 'HR & Admin',       co2Kg:   350_000 },
+]
+
+export const airCo2Monthly: Co2MonthlyPoint[] = [
+  { month: "Jan '23", co2Kg: 1_380_000 },
+  { month: "Feb '23", co2Kg: 1_240_000 },
+  { month: "Mar '23", co2Kg: 1_560_000 },
+  { month: "Apr '23", co2Kg: 1_490_000 },
+  { month: "May '23", co2Kg: 1_410_000 },
+  { month: "Jun '23", co2Kg: 1_280_000 },
+  { month: "Jul '23", co2Kg: 1_340_000 },
+  { month: "Aug '23", co2Kg: 1_310_000 },
+  { month: "Sep '23", co2Kg: 1_520_000 },
+  { month: "Oct '23", co2Kg: 1_680_000 },
+  { month: "Nov '23", co2Kg: 1_600_000 },
+  { month: "Dec '23", co2Kg: 1_780_000 },
 ]
