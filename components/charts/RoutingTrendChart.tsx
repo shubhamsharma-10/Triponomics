@@ -43,13 +43,13 @@ export function RoutingTrendChart({ data }: RoutingTrendChartProps) {
         <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="4 4" vertical={false} />
         <XAxis
           dataKey="month"
-          tick={{ fontSize: 10, fill: '#8FA89F' }}
+          tick={{ fontSize: 10, fill: CHART_COLORS.tertiary }}
           tickLine={false}
           axisLine={false}
           interval={1}
         />
         <YAxis
-          tick={{ fontSize: 10, fill: '#8FA89F' }}
+          tick={{ fontSize: 10, fill: CHART_COLORS.tertiary }}
           tickLine={false}
           axisLine={false}
           width={32}

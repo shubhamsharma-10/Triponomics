@@ -160,6 +160,11 @@
   --color-danger-subtle: #FEE2E2;
   --color-danger-text:   #991B1B;
 
+  /* Semantic warning */
+  --color-warning:       #FBBF24;   /* amber — caution states */
+  --color-warning-subtle: #FEF3C7;
+  --color-warning-text:  #92400E;
+
   /* Chart accent */
   --color-chart-primary: #1F4842;
   --color-chart-accent:  #BCF49D;

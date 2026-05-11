@@ -43,13 +43,13 @@ export function DualLineChart({ data }: DualLineChartProps) {
         <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="4 4" vertical={false} />
         <XAxis
           dataKey="month"
-          tick={{ fontSize: 11, fill: '#8FA89F' }}
+          tick={{ fontSize: 11, fill: CHART_COLORS.tertiary }}
           tickLine={false}
           axisLine={false}
           interval={1}
         />
         <YAxis
-          tick={{ fontSize: 11, fill: '#8FA89F' }}
+          tick={{ fontSize: 11, fill: CHART_COLORS.tertiary }}
           tickLine={false}
           axisLine={false}
           width={36}

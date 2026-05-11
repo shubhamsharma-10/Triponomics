@@ -174,3 +174,74 @@ export interface AirRoutesData {
   isLoading:        boolean
   isError:          boolean
 }
+
+// ─── Air Traveller Intelligence (Page 2.3) ────────────────────────────────────
+
+// Section B — Top Travellers Table
+export interface TravellerRow {
+  rank:           number
+  name:           string
+  bu:             string
+  buFunction:     string
+  totalTrips:     number
+  totalSpendCr:   number       // spend in Crore
+  avgATP:         number       // average ticket price ₹
+  domTrips:       number
+  intTrips:       number
+  compliancePct:  number       // 0–100 corp fare %
+  avgAdvanceDays: number
+  corpFarePct:    number       // 0–100
+}
+
+// Section C Left — Pareto (spend concentration)
+export interface ParetoPoint {
+  name:          string      // traveller name (abbreviated for chart)
+  spend:         number      // spend in Cr
+  cumulativePct: number      // running cumulative % of total spend
+}
+
+// Section C Right — Trip frequency histogram
+export interface FrequencyBucket {
+  bucket:  string    // e.g. "1 trip", "2-5", "6-10" …
+  count:   number    // number of travellers in this bucket
+}
+
+// Section D — Compliance scatter (bubble chart)
+export interface ComplianceBubble {
+  name:          string
+  avgAdvanceDays: number   // X-axis
+  totalSpendCr:  number   // Y-axis
+  trips:         number   // bubble size
+  corpFarePct:   number   // colour 0–100
+  bu:            string
+}
+
+// Section E Left — Non-compliant travellers
+export interface NonCompliantTraveller {
+  name:              string
+  bu:                string
+  nonCompliantTrips: number
+  avgAdvanceDays:    number
+  costPremiumCr:     number   // extra spend vs compliant avg
+}
+
+// Section E Right — AP distribution histogram
+export interface APBucket {
+  bucket:  string   // e.g. "Same-day", "1-3 days" …
+  count:   number   // number of tickets
+  isPolicy: boolean // whether this bucket is >= policy threshold
+}
+
+// Hook return shape
+export interface AirTravellerData {
+  kpis:               KPICardData[]
+  topTravellers:      TravellerRow[]
+  paretoData:         ParetoPoint[]
+  frequencyBuckets:   FrequencyBucket[]
+  complianceBubbles:  ComplianceBubble[]
+  nonCompliant:       NonCompliantTraveller[]
+  apBuckets:          APBucket[]
+  policyThresholdDays: number
+  isLoading:          boolean
+  isError:            boolean
+}

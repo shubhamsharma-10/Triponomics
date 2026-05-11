@@ -26,6 +26,13 @@ import type {
   ATPHeatmapData,
   RouteSpendItem,
   DomIntMonthlyPoint,
+  // Page 2.3 — Traveller Intelligence
+  TravellerRow,
+  ParetoPoint,
+  FrequencyBucket,
+  ComplianceBubble,
+  NonCompliantTraveller,
+  APBucket,
 } from '@/types/analytics'
 
 // ─── Section A — KPI Row ─────────────────────────────────────────────────────
@@ -384,4 +391,158 @@ export const airDomIntMonthly: DomIntMonthlyPoint[] = [
   { month: "Oct '23", domestic:  900, international:  790 },
   { month: "Nov '23", domestic:  860, international:  750 },
   { month: "Dec '23", domestic:  986, international:  869 },
+]
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// §Page 2.3 — Traveller Intelligence
+// Real data context (Demo_Data.xlsx):
+//   Unique travellers: ~1,840  |  Top: Saikat Sen (159 trips)
+//   Policy AP threshold: 7 days  |  Avg AP days: 7.9
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export const TRAVELLER_POLICY_THRESHOLD_DAYS = 7
+
+// ─── Section A — KPI Row (4 cards) ───────────────────────────────────────────
+
+export const airTravellerKPIs: KPICardData[] = [
+  {
+    id:       'unique-travellers',
+    label:    'Unique Travellers',
+    value:    '1,840',
+    sublabel: 'COUNT DISTINCT(PAX_NAME)',
+  },
+  {
+    id:        'avg-trips-per-traveller',
+    label:     'Avg Trips / Traveller',
+    value:     '9.8',
+    delta:     +1.2,
+    deltaLabel: 'vs prior period',
+    deltaType:  'percent',
+    sublabel:  '18,024 trips ÷ 1,840 travellers',
+  },
+  {
+    id:       'top-spender',
+    label:    'Top Spender',
+    value:    'Saikat Sen',
+    sublabel: '₹8.4L total · 159 trips',
+  },
+  {
+    id:       'most-frequent-flyer',
+    label:    'Most Frequent Flyer',
+    value:    'Saikat Sen',
+    sublabel: '159 trips · 87% corp fare',
+  },
+]
+
+// ─── Section B — Top Travellers Table (top 20 of ~1,840) ─────────────────────
+
+export const airTopTravellers: TravellerRow[] = [
+  { rank:  1, name: 'Saikat Sen',           bu: 'ABC Services Ltd',  buFunction: 'Operations',    totalTrips: 159, totalSpendCr: 0.84, avgATP:  52830, domTrips: 138, intTrips:  21, compliancePct: 87, avgAdvanceDays:  5.2, corpFarePct: 87 },
+  { rank:  2, name: 'Priya Nair',           bu: 'Global Tech Pvt',   buFunction: 'Sales',         totalTrips: 132, totalSpendCr: 0.71, avgATP:  53788, domTrips: 102, intTrips:  30, compliancePct: 92, avgAdvanceDays:  8.1, corpFarePct: 92 },
+  { rank:  3, name: 'Arjun Mehta',          bu: 'Mfg Division',      buFunction: 'Procurement',   totalTrips: 118, totalSpendCr: 0.68, avgATP:  57627, domTrips:  90, intTrips:  28, compliancePct: 76, avgAdvanceDays:  3.8, corpFarePct: 76 },
+  { rank:  4, name: 'Deepa Krishnan',       bu: 'Sales North',       buFunction: 'Sales',         totalTrips: 107, totalSpendCr: 0.62, avgATP:  57944, domTrips:  88, intTrips:  19, compliancePct: 81, avgAdvanceDays:  6.4, corpFarePct: 81 },
+  { rank:  5, name: 'Rahul Sharma',         bu: 'ABC Services Ltd',  buFunction: 'Finance',       totalTrips:  98, totalSpendCr: 0.58, avgATP:  59183, domTrips:  75, intTrips:  23, compliancePct: 69, avgAdvanceDays:  2.9, corpFarePct: 69 },
+  { rank:  6, name: 'Meera Pillai',         bu: 'R&D',               buFunction: 'Research',      totalTrips:  94, totalSpendCr: 0.56, avgATP:  59574, domTrips:  61, intTrips:  33, compliancePct: 94, avgAdvanceDays: 11.2, corpFarePct: 94 },
+  { rank:  7, name: 'Vivek Rao',            bu: 'Finance & Ops',     buFunction: 'Operations',    totalTrips:  89, totalSpendCr: 0.52, avgATP:  58426, domTrips:  72, intTrips:  17, compliancePct: 78, avgAdvanceDays:  5.6, corpFarePct: 78 },
+  { rank:  8, name: 'Anjali Singh',         bu: 'Global Tech Pvt',   buFunction: 'Engineering',   totalTrips:  86, totalSpendCr: 0.51, avgATP:  59302, domTrips:  64, intTrips:  22, compliancePct: 83, avgAdvanceDays:  7.3, corpFarePct: 83 },
+  { rank:  9, name: 'Karthik Subramanian',  bu: 'Sales South',       buFunction: 'Sales',         totalTrips:  82, totalSpendCr: 0.48, avgATP:  58537, domTrips:  69, intTrips:  13, compliancePct: 62, avgAdvanceDays:  1.8, corpFarePct: 62 },
+  { rank: 10, name: 'Sunita Patel',         bu: 'Mfg Division',      buFunction: 'Quality',       totalTrips:  79, totalSpendCr: 0.46, avgATP:  58228, domTrips:  62, intTrips:  17, compliancePct: 89, avgAdvanceDays:  9.4, corpFarePct: 89 },
+  { rank: 11, name: 'Rohit Joshi',          bu: 'HR & Admin',        buFunction: 'HR',            totalTrips:  74, totalSpendCr: 0.43, avgATP:  58108, domTrips:  66, intTrips:   8, compliancePct: 72, avgAdvanceDays:  4.1, corpFarePct: 72 },
+  { rank: 12, name: 'Lakshmi Iyer',         bu: 'ABC Services Ltd',  buFunction: 'Legal',         totalTrips:  71, totalSpendCr: 0.41, avgATP:  57746, domTrips:  54, intTrips:  17, compliancePct: 95, avgAdvanceDays: 12.6, corpFarePct: 95 },
+  { rank: 13, name: 'Nitin Agarwal',        bu: 'Global Tech Pvt',   buFunction: 'Product',       totalTrips:  68, totalSpendCr: 0.39, avgATP:  57353, domTrips:  52, intTrips:  16, compliancePct: 57, avgAdvanceDays:  1.2, corpFarePct: 57 },
+  { rank: 14, name: 'Smita Bhatt',          bu: 'R&D',               buFunction: 'Research',      totalTrips:  65, totalSpendCr: 0.38, avgATP:  58462, domTrips:  48, intTrips:  17, compliancePct: 91, avgAdvanceDays: 10.1, corpFarePct: 91 },
+  { rank: 15, name: 'Aditya Kumar',         bu: 'Sales North',       buFunction: 'Sales',         totalTrips:  62, totalSpendCr: 0.36, avgATP:  58065, domTrips:  53, intTrips:   9, compliancePct: 65, avgAdvanceDays:  2.4, corpFarePct: 65 },
+  { rank: 16, name: 'Pooja Desai',          bu: 'Finance & Ops',     buFunction: 'Finance',       totalTrips:  59, totalSpendCr: 0.34, avgATP:  57627, domTrips:  47, intTrips:  12, compliancePct: 86, avgAdvanceDays:  8.9, corpFarePct: 86 },
+  { rank: 17, name: 'Suresh Reddy',         bu: 'Mfg Division',      buFunction: 'Manufacturing', totalTrips:  56, totalSpendCr: 0.32, avgATP:  57143, domTrips:  46, intTrips:  10, compliancePct: 79, avgAdvanceDays:  6.2, corpFarePct: 79 },
+  { rank: 18, name: 'Kavita Menon',         bu: 'ABC Services Ltd',  buFunction: 'Marketing',     totalTrips:  54, totalSpendCr: 0.31, avgATP:  57407, domTrips:  42, intTrips:  12, compliancePct: 88, avgAdvanceDays:  9.8, corpFarePct: 88 },
+  { rank: 19, name: 'Rajesh Gupta',         bu: 'Sales South',       buFunction: 'Sales',         totalTrips:  51, totalSpendCr: 0.29, avgATP:  56863, domTrips:  44, intTrips:   7, compliancePct: 53, avgAdvanceDays:  0.8, corpFarePct: 53 },
+  { rank: 20, name: 'Divya Nambiar',        bu: 'Global Tech Pvt',   buFunction: 'Design',        totalTrips:  49, totalSpendCr: 0.28, avgATP:  57143, domTrips:  39, intTrips:  10, compliancePct: 84, avgAdvanceDays:  7.6, corpFarePct: 84 },
+]
+
+// ─── Section C Left — Pareto: spend concentration (top 20 travellers) ─────────
+
+export const airTravellerPareto: ParetoPoint[] = [
+  { name: 'Saikat S.',   spend: 0.84, cumulativePct:  5.9 },
+  { name: 'Priya N.',    spend: 0.71, cumulativePct: 10.9 },
+  { name: 'Arjun M.',    spend: 0.68, cumulativePct: 15.7 },
+  { name: 'Deepa K.',    spend: 0.62, cumulativePct: 20.1 },
+  { name: 'Rahul S.',    spend: 0.58, cumulativePct: 24.2 },
+  { name: 'Meera P.',    spend: 0.56, cumulativePct: 28.1 },
+  { name: 'Vivek R.',    spend: 0.52, cumulativePct: 31.8 },
+  { name: 'Anjali S.',   spend: 0.51, cumulativePct: 35.4 },
+  { name: 'Karthik S.',  spend: 0.48, cumulativePct: 38.8 },
+  { name: 'Sunita P.',   spend: 0.46, cumulativePct: 42.0 },
+  { name: 'Rohit J.',    spend: 0.43, cumulativePct: 45.0 },
+  { name: 'Lakshmi I.',  spend: 0.41, cumulativePct: 47.9 },
+  { name: 'Nitin A.',    spend: 0.39, cumulativePct: 50.6 },
+  { name: 'Smita B.',    spend: 0.38, cumulativePct: 53.3 },
+  { name: 'Aditya K.',   spend: 0.36, cumulativePct: 55.8 },
+  { name: 'Pooja D.',    spend: 0.34, cumulativePct: 58.2 },
+  { name: 'Suresh R.',   spend: 0.32, cumulativePct: 60.5 },
+  { name: 'Kavita M.',   spend: 0.31, cumulativePct: 62.7 },
+  { name: 'Rajesh G.',   spend: 0.29, cumulativePct: 64.7 },
+  { name: 'Divya N.',    spend: 0.28, cumulativePct: 66.7 },
+]
+
+// ─── Section C Right — Trip frequency histogram ───────────────────────────────
+
+export const airFrequencyBuckets: FrequencyBucket[] = [
+  { bucket: '1 trip',  count: 620 },
+  { bucket: '2–5',     count: 548 },
+  { bucket: '6–10',    count: 312 },
+  { bucket: '11–20',   count: 184 },
+  { bucket: '21–50',   count:  96 },
+  { bucket: '51–100',  count:  62 },
+  { bucket: '101+',    count:  18 },
+]
+
+// ─── Section D — Compliance Scatter ──────────────────────────────────────────
+// X: avgAdvanceDays  Y: totalSpendCr  Size: trips  Color: corpFarePct
+
+export const airComplianceBubbles: ComplianceBubble[] = [
+  { name: 'Saikat Sen',          avgAdvanceDays:  5.2, totalSpendCr: 0.84, trips: 159, corpFarePct: 87, bu: 'ABC Services' },
+  { name: 'Priya Nair',          avgAdvanceDays:  8.1, totalSpendCr: 0.71, trips: 132, corpFarePct: 92, bu: 'Global Tech'  },
+  { name: 'Arjun Mehta',         avgAdvanceDays:  3.8, totalSpendCr: 0.68, trips: 118, corpFarePct: 76, bu: 'Mfg Division' },
+  { name: 'Deepa Krishnan',      avgAdvanceDays:  6.4, totalSpendCr: 0.62, trips: 107, corpFarePct: 81, bu: 'Sales North'  },
+  { name: 'Rahul Sharma',        avgAdvanceDays:  2.9, totalSpendCr: 0.58, trips:  98, corpFarePct: 69, bu: 'ABC Services' },
+  { name: 'Meera Pillai',        avgAdvanceDays: 11.2, totalSpendCr: 0.56, trips:  94, corpFarePct: 94, bu: 'R&D'          },
+  { name: 'Vivek Rao',           avgAdvanceDays:  5.6, totalSpendCr: 0.52, trips:  89, corpFarePct: 78, bu: 'Finance'      },
+  { name: 'Anjali Singh',        avgAdvanceDays:  7.3, totalSpendCr: 0.51, trips:  86, corpFarePct: 83, bu: 'Global Tech'  },
+  { name: 'Karthik Subramanian', avgAdvanceDays:  1.8, totalSpendCr: 0.48, trips:  82, corpFarePct: 62, bu: 'Sales South'  },
+  { name: 'Sunita Patel',        avgAdvanceDays:  9.4, totalSpendCr: 0.46, trips:  79, corpFarePct: 89, bu: 'Mfg Division' },
+  { name: 'Rohit Joshi',         avgAdvanceDays:  4.1, totalSpendCr: 0.43, trips:  74, corpFarePct: 72, bu: 'HR & Admin'   },
+  { name: 'Nitin Agarwal',       avgAdvanceDays:  1.2, totalSpendCr: 0.39, trips:  68, corpFarePct: 57, bu: 'Global Tech'  },
+  { name: 'Smita Bhatt',         avgAdvanceDays: 10.1, totalSpendCr: 0.38, trips:  65, corpFarePct: 91, bu: 'R&D'          },
+  { name: 'Aditya Kumar',        avgAdvanceDays:  2.4, totalSpendCr: 0.36, trips:  62, corpFarePct: 65, bu: 'Sales North'  },
+  { name: 'Rajesh Gupta',        avgAdvanceDays:  0.8, totalSpendCr: 0.29, trips:  51, corpFarePct: 53, bu: 'Sales South'  },
+  { name: 'Lakshmi Iyer',        avgAdvanceDays: 12.6, totalSpendCr: 0.41, trips:  71, corpFarePct: 95, bu: 'ABC Services' },
+  { name: 'Pooja Desai',         avgAdvanceDays:  8.9, totalSpendCr: 0.34, trips:  59, corpFarePct: 86, bu: 'Finance'      },
+  { name: 'Suresh Reddy',        avgAdvanceDays:  6.2, totalSpendCr: 0.32, trips:  56, corpFarePct: 79, bu: 'Mfg Division' },
+  { name: 'Kavita Menon',        avgAdvanceDays:  9.8, totalSpendCr: 0.31, trips:  54, corpFarePct: 88, bu: 'ABC Services' },
+  { name: 'Divya Nambiar',       avgAdvanceDays:  7.6, totalSpendCr: 0.28, trips:  49, corpFarePct: 84, bu: 'Global Tech'  },
+]
+
+// ─── Section E Left — Non-Compliant Travellers ───────────────────────────────
+
+export const airNonCompliant: NonCompliantTraveller[] = [
+  { name: 'Rajesh Gupta',        bu: 'Sales South',  nonCompliantTrips: 46, avgAdvanceDays: 0.8, costPremiumCr: 0.12 },
+  { name: 'Nitin Agarwal',       bu: 'Global Tech',  nonCompliantTrips: 42, avgAdvanceDays: 1.2, costPremiumCr: 0.10 },
+  { name: 'Karthik Subramanian', bu: 'Sales South',  nonCompliantTrips: 38, avgAdvanceDays: 1.8, costPremiumCr: 0.09 },
+  { name: 'Rahul Sharma',        bu: 'ABC Services', nonCompliantTrips: 34, avgAdvanceDays: 2.9, costPremiumCr: 0.08 },
+  { name: 'Aditya Kumar',        bu: 'Sales North',  nonCompliantTrips: 31, avgAdvanceDays: 2.4, costPremiumCr: 0.07 },
+  { name: 'Arjun Mehta',         bu: 'Mfg Division', nonCompliantTrips: 28, avgAdvanceDays: 3.8, costPremiumCr: 0.06 },
+  { name: 'Rohit Joshi',         bu: 'HR & Admin',   nonCompliantTrips: 24, avgAdvanceDays: 4.1, costPremiumCr: 0.05 },
+  { name: 'Saikat Sen',          bu: 'ABC Services', nonCompliantTrips: 20, avgAdvanceDays: 5.2, costPremiumCr: 0.04 },
+]
+
+// ─── Section E Right — AP Distribution Histogram ─────────────────────────────
+
+export const airAPBuckets: APBucket[] = [
+  { bucket: 'Same-day',  count: 1842, isPolicy: false },
+  { bucket: '1–3 days',  count: 3614, isPolicy: false },
+  { bucket: '4–7 days',  count: 4280, isPolicy: false },
+  { bucket: '8–14 days', count: 4912, isPolicy: true  },
+  { bucket: '15–21',     count: 2840, isPolicy: true  },
+  { bucket: '22–30',     count: 1960, isPolicy: true  },
+  { bucket: '30+ days',  count: 1813, isPolicy: true  },
 ]

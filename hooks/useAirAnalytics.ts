@@ -17,8 +17,23 @@ import {
   airATPHeatmap,
   airTopRoutesBySpend,
   airDomIntMonthly,
+  // Page 2.3 — Traveller Intelligence
+  airTravellerKPIs,
+  airTopTravellers,
+  airTravellerPareto,
+  airFrequencyBuckets,
+  airComplianceBubbles,
+  airNonCompliant,
+  airAPBuckets,
+  TRAVELLER_POLICY_THRESHOLD_DAYS,
 } from '@/lib/mock/air.mock'
-import type { AirSpendData, AirRoutesData, KPICardData } from '@/types/analytics'
+
+import type {
+  AirSpendData,
+  AirRoutesData,
+  AirTravellerData,
+  KPICardData,
+} from '@/types/analytics'
 
 export function useAirSpend(): AirSpendData {
   return {
@@ -53,5 +68,20 @@ export function useAirRoutes(): AirRoutesData {
     domIntMonthly:    airDomIntMonthly,
     isLoading:        false,
     isError:          false,
+  }
+}
+
+export function useAirTraveller(): AirTravellerData {
+  return {
+    kpis:                airTravellerKPIs,
+    topTravellers:       airTopTravellers,
+    paretoData:          airTravellerPareto,
+    frequencyBuckets:    airFrequencyBuckets,
+    complianceBubbles:   airComplianceBubbles,
+    nonCompliant:        airNonCompliant,
+    apBuckets:           airAPBuckets,
+    policyThresholdDays: TRAVELLER_POLICY_THRESHOLD_DAYS,
+    isLoading:           false,
+    isError:             false,
   }
 }

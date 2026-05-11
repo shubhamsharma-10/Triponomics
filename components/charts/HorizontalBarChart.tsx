@@ -56,7 +56,7 @@ export function HorizontalBarChart({
           type="category"
           dataKey="name"
           width={140}
-          tick={{ fontSize: 11, fill: '#5A7A6E' }}
+          tick={{ fontSize: 11, fill: CHART_COLORS.tertiary }}
           tickLine={false}
           axisLine={false}
         />
@@ -78,7 +78,7 @@ export function HorizontalBarChart({
           <LabelList
             dataKey="pct"
             position="right"
-            style={{ fontSize: 11, fill: '#8FA89F', fontFamily: 'JetBrains Mono' }}
+            style={{ fontSize: 11, fill: CHART_COLORS.tertiary }}
             formatter={(v) => (v !== null && v !== undefined && v !== '') ? `${v}%` : ''}
           />
         </Bar>
@@ -133,7 +133,7 @@ export function DualHorizontalBarChart({
           type="category"
           dataKey="name"
           width={120}
-          tick={{ fontSize: 11, fill: '#5A7A6E' }}
+          tick={{ fontSize: 11, fill: CHART_COLORS.tertiary }}
           tickLine={false}
           axisLine={false}
         />
