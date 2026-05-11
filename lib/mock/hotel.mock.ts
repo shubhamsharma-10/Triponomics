@@ -21,6 +21,13 @@ import type {
   HotelSubChainItem,
   HotelAccomTypeItem,
   HotelARRScatterPoint,
+  // Page 3.3
+  HotelCountryMapItem,
+  HotelCityBubble,
+  HotelRegionRow,
+  HotelCountryARRItem,
+  HotelRegionSpendItem,
+  HotelCityTableRow,
 } from '@/types/analytics'
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -362,4 +369,145 @@ export const hotelARRScatter: HotelARRScatterPoint[] = [
   { advanceDays: 28, arr: 132, isCorporate: true,  city: 'Chennai'   },
   { advanceDays: 30, arr: 128, isCorporate: true,  city: 'Mumbai'    },
   { advanceDays: 35, arr: 122, isCorporate: true,  city: 'Delhi'     },
+]
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// §Page 3.3 — Geography Intelligence
+// Countries: India 5,034 · USA 850 · UK 239 · China 109 · UAE 98
+//            France 93 · Germany 90 · Singapore 83 · Others ~37
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// ─── Section A — KPI Row (4 cards) ───────────────────────────────────────────
+
+export const hotelGeoKPIs: KPICardData[] = [
+  {
+    id:      'countries-covered',
+    label:   'Countries Covered',
+    value:   '8',
+    sublabel: 'India · UK · UAE · USA · Singapore · China · France · Germany',
+  },
+  {
+    id:      'cities-covered',
+    label:   'Cities Covered',
+    value:   '24',
+    sublabel: 'Mumbai, Pune, Chennai, London, Dubai…',
+  },
+  {
+    id:      'top-country-spend',
+    label:   'Top Country (Spend)',
+    value:   'India',
+    sublabel: '₹22.36L · 5,034 bookings · 68%',
+  },
+  {
+    id:       'highest-arr-country',
+    label:    'Highest ARR Country',
+    value:    'United Kingdom',
+    sublabel: '₹487/night avg · 186 bookings',
+    delta:    +3.2,
+    deltaLabel: 'vs prior period',
+    deltaType:  'percent',
+  },
+]
+
+// ─── Section B — Country Choropleth Data ─────────────────────────────────────
+
+export const hotelCountryMap: HotelCountryMapItem[] = [
+  { country: 'IND', countryName: 'India',        bookings: 5034, nights: 20420, spendL: 22.36, arr:  92, corpPct: 68 },
+  { country: 'USA', countryName: 'United States', bookings:  850, nights:  2890, spendL:  5.84, arr: 202, corpPct: 74 },
+  { country: 'GBR', countryName: 'United Kingdom',bookings:  239, nights:   892, spendL:  4.34, arr: 487, corpPct: 82 },
+  { country: 'CHN', countryName: 'China',         bookings:  109, nights:   408, spendL:  1.12, arr: 274, corpPct: 70 },
+  { country: 'ARE', countryName: 'UAE',            bookings:   98, nights:   388, spendL:  1.64, arr: 423, corpPct: 72 },
+  { country: 'FRA', countryName: 'France',         bookings:   93, nights:   368, spendL:  1.48, arr: 402, corpPct: 76 },
+  { country: 'DEU', countryName: 'Germany',        bookings:   90, nights:   356, spendL:  1.24, arr: 348, corpPct: 78 },
+  { country: 'SGP', countryName: 'Singapore',      bookings:   83, nights:   312, spendL:  1.12, arr: 359, corpPct: 78 },
+]
+
+// ─── Section B — City Bubble Overlays ────────────────────────────────────────
+
+export const hotelCityBubbles: HotelCityBubble[] = [
+  { city: 'Mumbai',    country: 'India',         lat:  19.076,  lng:  72.877, bookings: 1673, spendL: 8.42, topChain: 'Marriott'   },
+  { city: 'Pune',      country: 'India',         lat:  18.520,  lng:  73.856, bookings:  812, spendL: 3.24, topChain: 'Marriott'   },
+  { city: 'Chennai',   country: 'India',         lat:  13.082,  lng:  80.270, bookings:  641, spendL: 2.86, topChain: 'Accor'      },
+  { city: 'Bengaluru', country: 'India',         lat:  12.971,  lng:  77.594, bookings:  611, spendL: 2.64, topChain: 'Marriott'   },
+  { city: 'Delhi',     country: 'India',         lat:  28.613,  lng:  77.209, bookings:  482, spendL: 2.18, topChain: 'IHCL'       },
+  { city: 'Hyderabad', country: 'India',         lat:  17.385,  lng:  78.486, bookings:  224, spendL: 0.96, topChain: 'Radisson'   },
+  { city: 'London',    country: 'United Kingdom',lat:  51.507,  lng:  -0.127, bookings:  188, spendL: 3.62, topChain: 'Hilton'     },
+  { city: 'Dubai',     country: 'UAE',           lat:  25.204,  lng:  55.270, bookings:   86, spendL: 1.84, topChain: 'IHG'        },
+  { city: 'Singapore', country: 'Singapore',     lat:   1.352,  lng: 103.819, bookings:   84, spendL: 1.12, topChain: 'Accor'      },
+  { city: 'New York',  country: 'United States', lat:  40.712,  lng: -74.005, bookings:  420, spendL: 2.86, topChain: 'Marriott'   },
+  { city: 'Paris',     country: 'France',        lat:  48.856,  lng:   2.352, bookings:   93, spendL: 1.48, topChain: 'Accor'      },
+  { city: 'Frankfurt', country: 'Germany',       lat:  50.110,  lng:   8.682, bookings:   90, spendL: 1.24, topChain: 'Marriott'   },
+  { city: 'Shanghai',  country: 'China',         lat:  31.230,  lng: 121.473, bookings:   64, spendL: 0.68, topChain: 'Marriott'   },
+  { city: 'Beijing',   country: 'China',         lat:  39.904,  lng: 116.407, bookings:   45, spendL: 0.44, topChain: 'Hilton'     },
+]
+
+// ─── Section C — Region → Country → City Drilldown ───────────────────────────
+
+export const hotelDrilldown: HotelRegionRow[] = [
+  // Asia
+  { region: 'Asia', country: 'India',     city: 'Mumbai',    bookings: 1673, nights: 6892, spendL: 8.42, arr:  82, corpPct: 66, avgAdvDays:  7.2 },
+  { region: 'Asia', country: 'India',     city: 'Pune',      bookings:  812, nights: 3248, spendL: 3.24, arr:  78, corpPct: 64, avgAdvDays:  6.8 },
+  { region: 'Asia', country: 'India',     city: 'Chennai',   bookings:  641, nights: 2564, spendL: 2.86, arr:  90, corpPct: 70, avgAdvDays:  7.6 },
+  { region: 'Asia', country: 'India',     city: 'Bengaluru', bookings:  611, nights: 2444, spendL: 2.64, arr:  88, corpPct: 68, avgAdvDays:  7.4 },
+  { region: 'Asia', country: 'India',     city: 'Delhi',     bookings:  482, nights: 1928, spendL: 2.18, arr:  92, corpPct: 72, avgAdvDays:  8.2 },
+  { region: 'Asia', country: 'India',     city: 'Hyderabad', bookings:  224, nights:  896, spendL: 0.96, arr:  82, corpPct: 62, avgAdvDays:  6.4 },
+  { region: 'Asia', country: 'India',     city: 'Kolkata',   bookings:  164, nights:  656, spendL: 0.68, arr:  78, corpPct: 60, avgAdvDays:  6.2 },
+  { region: 'Asia', country: 'India',     city: 'Kochi',     bookings:  108, nights:  432, spendL: 0.42, arr:  72, corpPct: 58, avgAdvDays:  5.8 },
+  { region: 'Asia', country: 'Singapore', city: 'Singapore', bookings:   84, nights:  312, spendL: 1.12, arr: 359, corpPct: 78, avgAdvDays: 12.4 },
+  { region: 'Asia', country: 'China',     city: 'Shanghai',  bookings:   64, nights:  248, spendL: 0.68, arr: 274, corpPct: 70, avgAdvDays: 10.2 },
+  { region: 'Asia', country: 'China',     city: 'Beijing',   bookings:   45, nights:  168, spendL: 0.44, arr: 262, corpPct: 70, avgAdvDays:  9.8 },
+  { region: 'Asia', country: 'UAE',       city: 'Dubai',     bookings:   86, nights:  348, spendL: 1.64, arr: 471, corpPct: 72, avgAdvDays: 11.2 },
+  // Europe
+  { region: 'Europe', country: 'UK',      city: 'London',    bookings:  188, nights:  744, spendL: 3.62, arr: 487, corpPct: 84, avgAdvDays: 14.8 },
+  { region: 'Europe', country: 'France',  city: 'Paris',     bookings:   93, nights:  368, spendL: 1.48, arr: 402, corpPct: 76, avgAdvDays: 13.6 },
+  { region: 'Europe', country: 'Germany', city: 'Frankfurt', bookings:   90, nights:  356, spendL: 1.24, arr: 348, corpPct: 78, avgAdvDays: 12.8 },
+  // Americas
+  { region: 'Americas', country: 'USA',   city: 'New York',  bookings:  420, nights: 1428, spendL: 2.86, arr: 200, corpPct: 74, avgAdvDays: 12.2 },
+  { region: 'Americas', country: 'USA',   city: 'Chicago',   bookings:  248, nights:  844, spendL: 1.64, arr: 194, corpPct: 72, avgAdvDays: 11.8 },
+  { region: 'Americas', country: 'USA',   city: 'San Francisco', bookings: 182, nights: 618, spendL: 1.34, arr: 217, corpPct: 76, avgAdvDays: 13.2 },
+]
+
+// ─── Section D Left — ARR by Country ─────────────────────────────────────────
+
+export const hotelCountryARR: HotelCountryARRItem[] = [
+  { country: 'United Kingdom',  arr: 487, bookings: 239 },
+  { country: 'UAE',             arr: 423, bookings:  98 },
+  { country: 'France',          arr: 402, bookings:  93 },
+  { country: 'Singapore',       arr: 359, bookings:  83 },
+  { country: 'Germany',         arr: 348, bookings:  90 },
+  { country: 'China',           arr: 274, bookings: 109 },
+  { country: 'United States',   arr: 202, bookings: 850 },
+  { country: 'India',           arr:  92, bookings: 5034 },
+]
+
+// ─── Section D Right — Spend by Region (Donut) ───────────────────────────────
+
+export const hotelRegionSpend: HotelRegionSpendItem[] = [
+  { name: 'Asia',     spendL: 23.48 },
+  { name: 'Europe',   spendL:  6.34 },
+  { name: 'Americas', spendL:  5.84 },
+  { name: 'Other',    spendL:  1.81 },
+]
+
+// ─── Section E — City Intelligence Table ─────────────────────────────────────
+
+export const hotelCityTable: HotelCityTableRow[] = [
+  { city: 'Mumbai',      country: 'India',         region: 'Asia',     bookings: 1673, nights: 6892, spendL:  8.42, arr:  82, topChain: 'Marriott',  corpPct: 66 },
+  { city: 'Pune',        country: 'India',         region: 'Asia',     bookings:  812, nights: 3248, spendL:  3.24, arr:  78, topChain: 'Marriott',  corpPct: 64 },
+  { city: 'Chennai',     country: 'India',         region: 'Asia',     bookings:  641, nights: 2564, spendL:  2.86, arr:  90, topChain: 'Accor',     corpPct: 70 },
+  { city: 'Bengaluru',   country: 'India',         region: 'Asia',     bookings:  611, nights: 2444, spendL:  2.64, arr:  88, topChain: 'Marriott',  corpPct: 68 },
+  { city: 'New York',    country: 'United States', region: 'Americas', bookings:  420, nights: 1428, spendL:  2.86, arr: 200, topChain: 'Marriott',  corpPct: 74 },
+  { city: 'Delhi',       country: 'India',         region: 'Asia',     bookings:  482, nights: 1928, spendL:  2.18, arr:  92, topChain: 'IHCL',      corpPct: 72 },
+  { city: 'London',      country: 'UK',            region: 'Europe',   bookings:  188, nights:  744, spendL:  3.62, arr: 487, topChain: 'Hilton',    corpPct: 84 },
+  { city: 'Hyderabad',   country: 'India',         region: 'Asia',     bookings:  224, nights:  896, spendL:  0.96, arr:  82, topChain: 'Radisson',  corpPct: 62 },
+  { city: 'Chicago',     country: 'United States', region: 'Americas', bookings:  248, nights:  844, spendL:  1.64, arr: 194, topChain: 'Marriott',  corpPct: 72 },
+  { city: 'Paris',       country: 'France',        region: 'Europe',   bookings:   93, nights:  368, spendL:  1.48, arr: 402, topChain: 'Accor',     corpPct: 76 },
+  { city: 'Dubai',       country: 'UAE',           region: 'Asia',     bookings:   86, nights:  348, spendL:  1.64, arr: 471, topChain: 'IHG',       corpPct: 72 },
+  { city: 'Singapore',   country: 'Singapore',     region: 'Asia',     bookings:   84, nights:  312, spendL:  1.12, arr: 359, topChain: 'Accor',     corpPct: 78 },
+  { city: 'Frankfurt',   country: 'Germany',       region: 'Europe',   bookings:   90, nights:  356, spendL:  1.24, arr: 348, topChain: 'Marriott',  corpPct: 78 },
+  { city: 'San Francisco',country:'United States', region: 'Americas', bookings:  182, nights:  618, spendL:  1.34, arr: 217, topChain: 'Marriott',  corpPct: 76 },
+  { city: 'Kolkata',     country: 'India',         region: 'Asia',     bookings:  164, nights:  656, spendL:  0.68, arr:  78, topChain: 'Accor',     corpPct: 60 },
+  { city: 'Shanghai',    country: 'China',         region: 'Asia',     bookings:   64, nights:  248, spendL:  0.68, arr: 274, topChain: 'Marriott',  corpPct: 70 },
+  { city: 'Kochi',       country: 'India',         region: 'Asia',     bookings:  108, nights:  432, spendL:  0.42, arr:  72, topChain: 'Lemon Tree',corpPct: 58 },
+  { city: 'Beijing',     country: 'China',         region: 'Asia',     bookings:   45, nights:  168, spendL:  0.44, arr: 262, topChain: 'Hilton',    corpPct: 70 },
 ]

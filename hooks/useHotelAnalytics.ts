@@ -22,9 +22,17 @@ import {
   hotelSubChains,
   hotelAccomTypes,
   hotelARRScatter,
+  // Page 3.3
+  hotelGeoKPIs,
+  hotelCountryMap,
+  hotelCityBubbles,
+  hotelDrilldown,
+  hotelCountryARR,
+  hotelRegionSpend,
+  hotelCityTable,
 } from '@/lib/mock/hotel.mock'
 
-import type { HotelSpendData, HotelPropertyData } from '@/types/analytics'
+import type { HotelSpendData, HotelPropertyData, HotelGeographyData } from '@/types/analytics'
 
 export function useHotelSpend(): HotelSpendData {
   return {
@@ -52,6 +60,20 @@ export function useHotelProperty(): HotelPropertyData {
     subChains:   hotelSubChains,
     accomTypes:  hotelAccomTypes,
     arrScatter:  hotelARRScatter,
+    isLoading:   false,
+    isError:     false,
+  }
+}
+
+export function useHotelGeography(): HotelGeographyData {
+  return {
+    kpis:        hotelGeoKPIs,
+    countryMap:  hotelCountryMap,
+    cityBubbles: hotelCityBubbles,
+    drilldown:   hotelDrilldown,
+    countryARR:  hotelCountryARR,
+    regionSpend: hotelRegionSpend,
+    cityTable:   hotelCityTable,
     isLoading:   false,
     isError:     false,
   }

@@ -485,3 +485,80 @@ export interface HotelPropertyData {
   isLoading:     boolean
   isError:       boolean
 }
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// Hotel Analytics — Page 3.3 Geography Intelligence
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// Section B — Choropleth + city bubbles
+export interface HotelCountryMapItem {
+  country:    string   // ISO3 code e.g. 'IND', 'GBR'
+  countryName: string  // display name
+  bookings:   number
+  nights:     number
+  spendL:     number   // ₹ lakh
+  arr:        number   // ₹/night
+  corpPct:    number
+}
+
+export interface HotelCityBubble {
+  city:       string
+  country:    string
+  lat:        number
+  lng:        number
+  bookings:   number
+  spendL:     number
+  topChain:   string
+}
+
+// Section C — Region → Country → City drilldown
+export interface HotelRegionRow {
+  region:     string
+  country:    string
+  city:       string
+  bookings:   number
+  nights:     number
+  spendL:     number
+  arr:        number
+  corpPct:    number
+  avgAdvDays: number
+}
+
+// Section D Left — ARR by Country
+export interface HotelCountryARRItem {
+  country:  string
+  arr:      number
+  bookings: number
+}
+
+// Section D Right — Spend by Region (Donut)
+export interface HotelRegionSpendItem {
+  name:    string  // region name
+  spendL:  number
+}
+
+// Section E — City intelligence table
+export interface HotelCityTableRow {
+  city:       string
+  country:    string
+  region:     string
+  bookings:   number
+  nights:     number
+  spendL:     number
+  arr:        number
+  topChain:   string
+  corpPct:    number
+}
+
+// Hook return
+export interface HotelGeographyData {
+  kpis:          KPICardData[]
+  countryMap:    HotelCountryMapItem[]
+  cityBubbles:   HotelCityBubble[]
+  drilldown:     HotelRegionRow[]
+  countryARR:    HotelCountryARRItem[]
+  regionSpend:   HotelRegionSpendItem[]
+  cityTable:     HotelCityTableRow[]
+  isLoading:     boolean
+  isError:       boolean
+}
