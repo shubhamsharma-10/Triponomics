@@ -90,10 +90,22 @@ export interface TravelAgentItem {
   corpPct:  number  // 0–100
 }
 
+// ─── Generic KPI Card (used by KPICard component across all modules) ──────────
+
+export interface KPICardData {
+  id:          string
+  label:       string
+  value:       string       // pre-formatted display string
+  delta?:      number
+  deltaLabel?: string
+  deltaType?:  'percent' | 'share'
+  sublabel?:   string
+}
+
 // ─── Air Spend hook return shape ──────────────────────────────────────────────
 
 export interface AirSpendData {
-  kpis:         AirKPI[]
+  kpis:         KPICardData[]
   monthlyTrend: MonthlySpendPoint[]
   byBU:         BUSpendItem[]
   byCabin:      CabinClassItem[]
@@ -103,4 +115,62 @@ export interface AirSpendData {
   travelAgents: TravelAgentItem[]
   isLoading:    boolean
   isError:      boolean
+}
+
+// ─── Air Route Intelligence (Page 2.2) ───────────────────────────────────────
+
+export interface RouteDetail {
+  route:          string         // "DEL → BOM"
+  origin:         string         // airport code
+  dest:           string         // airport code
+  segment:        'DOM' | 'INT'
+  trips:          number
+  totalSpendCr:   number         // spend in Cr
+  avgATP:         number         // average ticket price in INR
+  corpPct:        number         // 0–100
+  avgAdvanceDays: number
+  topAirline:     string
+}
+
+export interface RouteArc {
+  id:      string
+  origin:  string
+  dest:    string
+  trips:   number
+  segment: 'DOM' | 'INT'
+}
+
+export interface ATPCell {
+  origin: string
+  dest:   string
+  atp:    number | null   // null = no direct route / same city
+}
+
+export interface ATPHeatmapData {
+  origins:      string[]
+  destinations: string[]
+  cells:        ATPCell[]
+}
+
+export interface RouteSpendItem {
+  route: string
+  spend: number    // in Cr
+  pct:   number    // % of total
+}
+
+export interface DomIntMonthlyPoint {
+  month:         string
+  domestic:      number   // trip count
+  international: number   // trip count
+}
+
+export interface AirRoutesData {
+  kpis:             KPICardData[]
+  routeDetails:     RouteDetail[]
+  routeArcs:        RouteArc[]
+  atpHeatmap:       ATPHeatmapData
+  topRoutesBySpend: RouteSpendItem[]
+  domIntMonthly:    DomIntMonthlyPoint[]
+  isLoading:        boolean
+  isError:          boolean
 }

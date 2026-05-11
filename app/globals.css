@@ -178,3 +178,38 @@
     background-size: 22px 22px;
   }
 }
+
+/* ── Leaflet map overrides ─────────────────────────────────────────────── */
+
+/* City code labels — transparent background, halo for legibility */
+.city-label.leaflet-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  color: #1F4842 !important;
+  white-space: nowrap !important;
+  text-shadow:
+    0 1px 3px #fff, 0 -1px 3px #fff,
+    1px 0 3px #fff, -1px 0 3px #fff !important;
+}
+.city-label.leaflet-tooltip::before {
+  display: none !important;
+}
+
+/* Route hover tooltip — dark forest pill */
+.route-hover-tooltip.leaflet-tooltip {
+  background: #1F4842 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  padding: 6px 12px !important;
+  box-shadow: 0 4px 12px rgb(31 72 66 / 0.25) !important;
+}
+.route-hover-tooltip.leaflet-tooltip-top::before    { border-top-color:    #1F4842 !important; }
+.route-hover-tooltip.leaflet-tooltip-bottom::before { border-bottom-color: #1F4842 !important; }
+.route-hover-tooltip.leaflet-tooltip-left::before   { border-left-color:   #1F4842 !important; }
+.route-hover-tooltip.leaflet-tooltip-right::before  { border-right-color:  #1F4842 !important; }

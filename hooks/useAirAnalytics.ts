@@ -1,6 +1,6 @@
 // hooks/useAirAnalytics.ts
 // PHASE 1: reads mock directly — no network call
-// PHASE 2: swap to airApi.getSpend(filters) — change only this file
+// PHASE 2: swap to airApi.get*() — change only this file
 
 import {
   airKPIs,
@@ -11,12 +11,26 @@ import {
   airCorpRetail,
   airRoutingType,
   airTravelAgents,
+  airRouteKPIs,
+  airRouteDetails,
+  airRouteArcs,
+  airATPHeatmap,
+  airTopRoutesBySpend,
+  airDomIntMonthly,
 } from '@/lib/mock/air.mock'
-import type { AirSpendData } from '@/types/analytics'
+import type { AirSpendData, AirRoutesData, KPICardData } from '@/types/analytics'
 
 export function useAirSpend(): AirSpendData {
   return {
-    kpis:         airKPIs,
+    kpis: airKPIs.map((k): KPICardData => ({
+      id:         k.id,
+      label:      k.label,
+      value:      k.formatted,
+      delta:      k.delta,
+      deltaLabel: k.deltaLabel,
+      deltaType:  k.deltaType,
+      sublabel:   k.sublabel,
+    })),
     monthlyTrend: airMonthlyTrend,
     byBU:         airByBU,
     byCabin:      airByCabin,
@@ -26,5 +40,18 @@ export function useAirSpend(): AirSpendData {
     travelAgents: airTravelAgents,
     isLoading:    false,
     isError:      false,
+  }
+}
+
+export function useAirRoutes(): AirRoutesData {
+  return {
+    kpis:             airRouteKPIs,
+    routeDetails:     airRouteDetails,
+    routeArcs:        airRouteArcs,
+    atpHeatmap:       airATPHeatmap,
+    topRoutesBySpend: airTopRoutesBySpend,
+    domIntMonthly:    airDomIntMonthly,
+    isLoading:        false,
+    isError:          false,
   }
 }

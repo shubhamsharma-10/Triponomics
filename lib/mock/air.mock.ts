@@ -1,6 +1,7 @@
 // lib/mock/air.mock.ts
-// Drives: app/(dashboard)/dashboard/air/spend/page.tsx
-// Spec:   docs/air_analytics_spec.md  §Page 2.1
+// Drives: app/(dashboard)/dashboard/air/spend/page.tsx (§Page 2.1)
+//         app/(dashboard)/dashboard/air/routes/page.tsx (§Page 2.2)
+// Spec:   docs/air_analytics_spec.md
 // Hook:   hooks/useAirAnalytics.ts
 //
 // Real data context (Demo_Data.xlsx — 21,261 records):
@@ -19,6 +20,12 @@ import type {
   CorpRetailPoint,
   RoutingTypeSummary,
   TravelAgentItem,
+  KPICardData,
+  RouteDetail,
+  RouteArc,
+  ATPHeatmapData,
+  RouteSpendItem,
+  DomIntMonthlyPoint,
 } from '@/types/analytics'
 
 // ─── Section A — KPI Row ─────────────────────────────────────────────────────
@@ -183,4 +190,198 @@ export const airTravelAgents: TravelAgentItem[] = [
   { name: 'Demo TMC 3', tickets: 15545, corpPct: 84 },
   { name: 'Demo TMC 2', tickets:  1956, corpPct: 71 },
   { name: 'Demo TMC 1', tickets:   739, corpPct: 62 },
+]
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// §Page 2.2 — Route Intelligence
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// ─── Section A — Route KPIs ──────────────────────────────────────────────────
+
+export const airRouteKPIs: KPICardData[] = [
+  {
+    id:       'top-route-traffic',
+    label:    'Top Route by Traffic',
+    value:    'DEL → BOM',
+    sublabel: '1,229 trips · 10.0% of total',
+  },
+  {
+    id:       'top-route-spend',
+    label:    'Top Route by Spend',
+    value:    'DEL → LHR',
+    sublabel: '₹4.2 Cr total · Highest spend route',
+  },
+  {
+    id:        'unique-routes',
+    label:     'Unique Routes',
+    value:     '147',
+    delta:     4.3,
+    deltaLabel: 'vs prior period',
+    deltaType:  'percent',
+    sublabel:  'Active in last 12 months',
+  },
+  {
+    id:        'avg-sector-atp',
+    label:     'Avg Sector ATP',
+    value:     '₹39,610',
+    delta:     3.0,
+    deltaLabel: 'vs prior period',
+    deltaType:  'percent',
+    sublabel:  'SUM(TOT_FARE) / COUNT(INV_NO)',
+  },
+]
+
+// ─── Section B — Route Arcs (bidirectional, for SVG network map) ─────────────
+// trips = total both directions combined
+
+export const airRouteArcs: RouteArc[] = [
+  { id: 'del-bom', origin: 'DEL', dest: 'BOM', trips: 2450, segment: 'DOM' },
+  { id: 'bom-maa', origin: 'BOM', dest: 'MAA', trips: 1807, segment: 'DOM' },
+  { id: 'bom-blr', origin: 'BOM', dest: 'BLR', trips: 1335, segment: 'DOM' },
+  { id: 'pnq-maa', origin: 'PNQ', dest: 'MAA', trips: 1092, segment: 'DOM' },
+  { id: 'del-pnq', origin: 'DEL', dest: 'PNQ', trips: 1054, segment: 'DOM' },
+  { id: 'bom-ccu', origin: 'BOM', dest: 'CCU', trips:  804, segment: 'DOM' },
+  { id: 'del-ccu', origin: 'DEL', dest: 'CCU', trips:  756, segment: 'DOM' },
+  { id: 'amd-bom', origin: 'AMD', dest: 'BOM', trips:  624, segment: 'DOM' },
+  { id: 'bom-cok', origin: 'BOM', dest: 'COK', trips:  534, segment: 'DOM' },
+  { id: 'hyd-del', origin: 'HYD', dest: 'DEL', trips:  486, segment: 'DOM' },
+  { id: 'del-lhr', origin: 'DEL', dest: 'LHR', trips:  842, segment: 'INT' },
+  { id: 'del-dxb', origin: 'DEL', dest: 'DXB', trips:  624, segment: 'INT' },
+  { id: 'del-sin', origin: 'DEL', dest: 'SIN', trips:  578, segment: 'INT' },
+  { id: 'bom-dxb', origin: 'BOM', dest: 'DXB', trips:  396, segment: 'INT' },
+  { id: 'maa-sin', origin: 'MAA', dest: 'SIN', trips:  334, segment: 'INT' },
+]
+
+// ─── Section C — Route Detail Table (15 routes) ───────────────────────────────
+
+export const airRouteDetails: RouteDetail[] = [
+  { route: 'DEL → BOM', origin: 'DEL', dest: 'BOM', segment: 'DOM', trips: 1229, totalSpendCr:  8.2, avgATP:  66720, corpPct: 61, avgAdvanceDays: 4.2, topAirline: 'IndiGo'             },
+  { route: 'BOM → MAA', origin: 'BOM', dest: 'MAA', segment: 'DOM', trips:  903, totalSpendCr:  4.5, avgATP:  49834, corpPct: 79, avgAdvanceDays: 5.8, topAirline: 'IndiGo'             },
+  { route: 'DEL → LHR', origin: 'DEL', dest: 'LHR', segment: 'INT', trips:  421, totalSpendCr:  4.2, avgATP:  99762, corpPct: 78, avgAdvanceDays: 9.4, topAirline: 'Air India'          },
+  { route: 'DEL → DXB', origin: 'DEL', dest: 'DXB', segment: 'INT', trips:  312, totalSpendCr:  3.8, avgATP: 121795, corpPct: 74, avgAdvanceDays: 7.1, topAirline: 'Emirates'           },
+  { route: 'DEL → SIN', origin: 'DEL', dest: 'SIN', segment: 'INT', trips:  289, totalSpendCr:  3.4, avgATP: 117647, corpPct: 72, avgAdvanceDays: 6.8, topAirline: 'Singapore Airlines' },
+  { route: 'BOM → BLR', origin: 'BOM', dest: 'BLR', segment: 'DOM', trips:  668, totalSpendCr:  3.1, avgATP:  46407, corpPct: 85, avgAdvanceDays: 6.2, topAirline: 'IndiGo'             },
+  { route: 'PNQ → MAA', origin: 'PNQ', dest: 'MAA', segment: 'DOM', trips:  547, totalSpendCr:  2.8, avgATP:  51189, corpPct: 88, avgAdvanceDays: 7.3, topAirline: 'Air India'          },
+  { route: 'DEL → PNQ', origin: 'DEL', dest: 'PNQ', segment: 'DOM', trips:  527, totalSpendCr:  2.4, avgATP:  45540, corpPct: 76, avgAdvanceDays: 5.1, topAirline: 'IndiGo'             },
+  { route: 'BOM → DXB', origin: 'BOM', dest: 'DXB', segment: 'INT', trips:  198, totalSpendCr:  2.1, avgATP: 106061, corpPct: 68, avgAdvanceDays: 5.9, topAirline: 'Emirates'           },
+  { route: 'BOM → CCU', origin: 'BOM', dest: 'CCU', segment: 'DOM', trips:  402, totalSpendCr:  1.9, avgATP:  47264, corpPct: 82, avgAdvanceDays: 6.0, topAirline: 'Air India'          },
+  { route: 'MAA → SIN', origin: 'MAA', dest: 'SIN', segment: 'INT', trips:  167, totalSpendCr:  1.9, avgATP: 113772, corpPct: 71, avgAdvanceDays: 7.4, topAirline: 'Singapore Airlines' },
+  { route: 'DEL → CCU', origin: 'DEL', dest: 'CCU', segment: 'DOM', trips:  378, totalSpendCr:  1.7, avgATP:  44973, corpPct: 78, avgAdvanceDays: 5.5, topAirline: 'IndiGo'             },
+  { route: 'AMD → BOM', origin: 'AMD', dest: 'BOM', segment: 'DOM', trips:  312, totalSpendCr:  1.4, avgATP:  44872, corpPct: 91, avgAdvanceDays: 8.2, topAirline: 'IndiGo'             },
+  { route: 'BOM → COK', origin: 'BOM', dest: 'COK', segment: 'DOM', trips:  267, totalSpendCr:  1.3, avgATP:  48689, corpPct: 86, avgAdvanceDays: 6.9, topAirline: 'Air India'          },
+  { route: 'HYD → DEL', origin: 'HYD', dest: 'DEL', segment: 'DOM', trips:  243, totalSpendCr:  1.2, avgATP:  49383, corpPct: 73, avgAdvanceDays: 4.8, topAirline: 'IndiGo'             },
+]
+
+// ─── Section D — ATP Heatmap (8 origins × 8 destinations) ────────────────────
+// atp: null = no direct route or same city
+
+export const airATPHeatmap: ATPHeatmapData = {
+  origins:      ['DEL', 'BOM', 'MAA', 'BLR', 'HYD', 'CCU', 'PNQ', 'DXB'],
+  destinations: ['DEL', 'BOM', 'MAA', 'BLR', 'HYD', 'CCU', 'PNQ', 'DXB'],
+  cells: [
+    // DEL row
+    { origin: 'DEL', dest: 'DEL', atp: null   },
+    { origin: 'DEL', dest: 'BOM', atp:  66720 },
+    { origin: 'DEL', dest: 'MAA', atp:  58400 },
+    { origin: 'DEL', dest: 'BLR', atp:  52100 },
+    { origin: 'DEL', dest: 'HYD', atp:  48900 },
+    { origin: 'DEL', dest: 'CCU', atp:  44973 },
+    { origin: 'DEL', dest: 'PNQ', atp:  45540 },
+    { origin: 'DEL', dest: 'DXB', atp: 121795 },
+    // BOM row
+    { origin: 'BOM', dest: 'DEL', atp:  66720 },
+    { origin: 'BOM', dest: 'BOM', atp: null   },
+    { origin: 'BOM', dest: 'MAA', atp:  49834 },
+    { origin: 'BOM', dest: 'BLR', atp:  46407 },
+    { origin: 'BOM', dest: 'HYD', atp:  45600 },
+    { origin: 'BOM', dest: 'CCU', atp:  47264 },
+    { origin: 'BOM', dest: 'PNQ', atp:  43200 },
+    { origin: 'BOM', dest: 'DXB', atp: 106061 },
+    // MAA row
+    { origin: 'MAA', dest: 'DEL', atp:  58400 },
+    { origin: 'MAA', dest: 'BOM', atp:  49834 },
+    { origin: 'MAA', dest: 'MAA', atp: null   },
+    { origin: 'MAA', dest: 'BLR', atp:  32400 },
+    { origin: 'MAA', dest: 'HYD', atp:  36800 },
+    { origin: 'MAA', dest: 'CCU', atp:  52100 },
+    { origin: 'MAA', dest: 'PNQ', atp:  47200 },
+    { origin: 'MAA', dest: 'DXB', atp: null   },
+    // BLR row
+    { origin: 'BLR', dest: 'DEL', atp:  52100 },
+    { origin: 'BLR', dest: 'BOM', atp:  46407 },
+    { origin: 'BLR', dest: 'MAA', atp:  32400 },
+    { origin: 'BLR', dest: 'BLR', atp: null   },
+    { origin: 'BLR', dest: 'HYD', atp:  34800 },
+    { origin: 'BLR', dest: 'CCU', atp:  54800 },
+    { origin: 'BLR', dest: 'PNQ', atp:  41800 },
+    { origin: 'BLR', dest: 'DXB', atp: null   },
+    // HYD row
+    { origin: 'HYD', dest: 'DEL', atp:  48900 },
+    { origin: 'HYD', dest: 'BOM', atp:  45600 },
+    { origin: 'HYD', dest: 'MAA', atp:  36800 },
+    { origin: 'HYD', dest: 'BLR', atp:  34800 },
+    { origin: 'HYD', dest: 'HYD', atp: null   },
+    { origin: 'HYD', dest: 'CCU', atp:  48200 },
+    { origin: 'HYD', dest: 'PNQ', atp: null   },
+    { origin: 'HYD', dest: 'DXB', atp: null   },
+    // CCU row
+    { origin: 'CCU', dest: 'DEL', atp:  44973 },
+    { origin: 'CCU', dest: 'BOM', atp:  47264 },
+    { origin: 'CCU', dest: 'MAA', atp:  52100 },
+    { origin: 'CCU', dest: 'BLR', atp:  54800 },
+    { origin: 'CCU', dest: 'HYD', atp:  48200 },
+    { origin: 'CCU', dest: 'CCU', atp: null   },
+    { origin: 'CCU', dest: 'PNQ', atp: null   },
+    { origin: 'CCU', dest: 'DXB', atp: null   },
+    // PNQ row
+    { origin: 'PNQ', dest: 'DEL', atp:  45540 },
+    { origin: 'PNQ', dest: 'BOM', atp:  43200 },
+    { origin: 'PNQ', dest: 'MAA', atp:  47200 },
+    { origin: 'PNQ', dest: 'BLR', atp:  41800 },
+    { origin: 'PNQ', dest: 'HYD', atp: null   },
+    { origin: 'PNQ', dest: 'CCU', atp: null   },
+    { origin: 'PNQ', dest: 'PNQ', atp: null   },
+    { origin: 'PNQ', dest: 'DXB', atp: null   },
+    // DXB row
+    { origin: 'DXB', dest: 'DEL', atp: 121795 },
+    { origin: 'DXB', dest: 'BOM', atp: 106061 },
+    { origin: 'DXB', dest: 'MAA', atp: null   },
+    { origin: 'DXB', dest: 'BLR', atp: null   },
+    { origin: 'DXB', dest: 'HYD', atp: null   },
+    { origin: 'DXB', dest: 'CCU', atp: null   },
+    { origin: 'DXB', dest: 'PNQ', atp: null   },
+    { origin: 'DXB', dest: 'DXB', atp: null   },
+  ],
+}
+
+// ─── Section E — Top Routes by Spend ─────────────────────────────────────────
+
+export const airTopRoutesBySpend: RouteSpendItem[] = [
+  { route: 'DEL → BOM', spend: 8.2, pct: 9.7 },
+  { route: 'BOM → MAA', spend: 4.5, pct: 5.3 },
+  { route: 'DEL → LHR', spend: 4.2, pct: 5.0 },
+  { route: 'DEL → DXB', spend: 3.8, pct: 4.5 },
+  { route: 'DEL → SIN', spend: 3.4, pct: 4.0 },
+  { route: 'BOM → BLR', spend: 3.1, pct: 3.7 },
+  { route: 'PNQ → MAA', spend: 2.8, pct: 3.3 },
+  { route: 'DEL → PNQ', spend: 2.4, pct: 2.9 },
+  { route: 'BOM → DXB', spend: 2.1, pct: 2.5 },
+  { route: 'MAA → SIN', spend: 1.9, pct: 2.3 },
+]
+
+// ─── Section E — DOM vs INT Monthly Trip Count ────────────────────────────────
+
+export const airDomIntMonthly: DomIntMonthlyPoint[] = [
+  { month: "Jan '23", domestic:  710, international:  620 },
+  { month: "Feb '23", domestic:  690, international:  600 },
+  { month: "Mar '23", domestic:  850, international:  740 },
+  { month: "Apr '23", domestic:  760, international:  660 },
+  { month: "May '23", domestic:  700, international:  610 },
+  { month: "Jun '23", domestic:  740, international:  645 },
+  { month: "Jul '23", domestic:  790, international:  690 },
+  { month: "Aug '23", domestic:  775, international:  675 },
+  { month: "Sep '23", domestic:  840, international:  730 },
+  { month: "Oct '23", domestic:  900, international:  790 },
+  { month: "Nov '23", domestic:  860, international:  750 },
+  { month: "Dec '23", domestic:  986, international:  869 },
 ]
