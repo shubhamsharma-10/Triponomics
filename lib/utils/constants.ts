@@ -45,8 +45,9 @@ export const ROUTES = {
       costCentre:   '/dashboard/finance/cost-centre',
     },
     compliance: {
-      violations:   '/dashboard/compliance/violations',
-      risk:         '/dashboard/compliance/risk',
+      violations:  '/dashboard/compliance/violations',
+      drilldown:   '/dashboard/compliance/drilldown',
+      risk:        '/dashboard/compliance/risk',
     },
     reports:        '/dashboard/reports',
     settings:       '/dashboard/settings',
@@ -93,8 +94,9 @@ export const NAV_ITEMS: NavItem[] = [
   {
     id: 'compliance', label: 'Compliance & Risk', icon: ShieldCheck,
     items: [
-      { id: 'compliance-violations', label: 'Violations', href: '/dashboard/compliance/violations', icon: ShieldCheck },
-      { id: 'compliance-risk',       label: 'Risk Map',   href: '/dashboard/compliance/risk',       icon: ShieldCheck },
+      { id: 'compliance-violations', label: 'Overview',           href: '/dashboard/compliance/violations', icon: ShieldCheck },
+      { id: 'compliance-drilldown',  label: 'Violation Drilldown', href: '/dashboard/compliance/drilldown',  icon: ShieldCheck },
+      { id: 'compliance-risk',       label: 'Risk Matrix',         href: '/dashboard/compliance/risk',       icon: ShieldCheck },
     ],
   },
   { id: 'reports',  label: 'Reports',  href: '/dashboard/reports',  icon: FileText  },
