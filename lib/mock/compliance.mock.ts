@@ -285,3 +285,129 @@ export const violationDrilldownData: ViolationDrilldownData = {
   offPolicyHotel: offPolicyHotelData,
 }
 
+// ─── Page 5.3 — Risk Matrix & Alerts ─────────────────────────────────────────
+
+import type {
+  RiskBubble, MandateAgentRow, ActionRow,
+  FunctionComplianceRow, RiskMatrixData,
+} from '@/types/compliance'
+
+// Quadrant logic: X threshold = 75% violation, Y threshold = 15L spend at risk
+// Critical    = top-right  (X ≥ 75, Y ≥ 15): high violation + high cost → ACT NOW
+// Monitor     = top-left   (X < 75, Y ≥ 15): lower violation but high cost → watch spend
+// Improve     = bottom-right(X ≥ 75, Y < 15): high violation but lower cost → fix behaviour
+// Compliant   = bottom-left (X < 75, Y < 15): low on both → good standing
+export const riskBubbles: RiskBubble[] = [
+  {
+    bu:           'ABC TRANSFORMATION',
+    violationPct: 78.9,
+    spendAtRisk:  28.4,
+    tripVolume:   3806,
+    topViolation: 'Last-Minute',
+    quadrant:     'critical',        // top-right: X=78.9 ≥ 75, Y=28.4 ≥ 15
+  },
+  {
+    bu:           'ABC SERVICES LTD',
+    violationPct: 59.3,
+    spendAtRisk:  64.2,
+    tripVolume:   10891,
+    topViolation: 'Last-Minute',
+    quadrant:     'monitor-cost',    // top-left:  X=59.3 < 75, Y=64.2 ≥ 15
+  },
+  {
+    bu:           'ABC PAYMENT SOLUTIONS',
+    violationPct: 62.8,
+    spendAtRisk:  18.6,
+    tripVolume:   2488,
+    topViolation: 'Non-Preferred',
+    quadrant:     'monitor-cost',    // top-left:  X=62.8 < 75, Y=18.6 ≥ 15
+  },
+  {
+    bu:           'ABC INTL PTE LTD',
+    violationPct: 100,
+    spendAtRisk:  8.24,
+    tripVolume:   897,
+    topViolation: 'Last-Minute',
+    quadrant:     'improve-behaviour', // bottom-right: X=100 ≥ 75, Y=8.24 < 15
+  },
+  {
+    bu:           'ABC MARKETING LTD',
+    violationPct: 97,              // slight offset to prevent full overlap with INTL
+    spendAtRisk:  1.48,
+    tripVolume:   158,
+    topViolation: 'Non-Preferred',
+    quadrant:     'improve-behaviour', // bottom-right: X=97 ≥ 75, Y=1.48 < 15
+  },
+]
+
+export const mandateAgents: MandateAgentRow[] = [
+  { agent: 'DEMO TMC 3', bookings: 15545, spend: '₹84.2L', compliancePct: 35.1, refundRate: 16.8 },
+  { agent: 'DEMO TMC 2', bookings: 1956,  spend: '₹10.6L', compliancePct: 31.4, refundRate: 18.2 },
+  { agent: 'DEMO TMC 1', bookings: 739,   spend: '₹4.0L',  compliancePct: 28.7, refundRate: 22.1 },
+]
+
+export const actionBoard: ActionRow[] = [
+  {
+    priority: 1, priorityLevel: 'critical',
+    bu: 'ABC TRANSFORMATION', issue: '78.9% violation — high volume + high spend at risk',
+    tripsAffected: 3006, costImpact: '₹28.4L',
+    action: 'Advance booking mandate (14-day minimum)',
+    owner: 'BU Head',
+  },
+  {
+    priority: 2, priorityLevel: 'high',
+    bu: 'ABC SERVICES LTD', issue: 'Largest spend at risk — ₹64.2L from last-minute bookings',
+    tripsAffected: 6455, costImpact: '₹64.2L',
+    action: 'Enable self-booking tool with advance guardrails',
+    owner: 'TMC + IT',
+  },
+  {
+    priority: 3, priorityLevel: 'high',
+    bu: 'ABC INTL PTE LTD', issue: '100% non-compliance — every trip violates policy',
+    tripsAffected: 897, costImpact: '₹8.24L',
+    action: 'Mandatory pre-trip approval gate',
+    owner: 'Travel Manager',
+  },
+  {
+    priority: 4, priorityLevel: 'medium',
+    bu: 'ABC PAYMENT SOLUTIONS', issue: 'Non-preferred airline — 62.8% violation',
+    tripsAffected: 1563, costImpact: '₹18.6L',
+    action: 'Airline preference prompts in booking tool',
+    owner: 'Travel Manager',
+  },
+  {
+    priority: 5, priorityLevel: 'medium',
+    bu: 'ABC MARKETING LTD', issue: '100% non-compliance — small BU, cultural issue',
+    tripsAffected: 158, costImpact: '₹1.48L',
+    action: 'Policy re-training + manager approval workflow',
+    owner: 'HR + Travel',
+  },
+]
+
+export const byBuFunction: FunctionComplianceRow[] = [
+  { name: 'Sales',        compliancePct: 28.4, trips: 5842 },
+  { name: 'Operations',   compliancePct: 31.7, trips: 4218 },
+  { name: 'IT',           compliancePct: 38.2, trips: 3124 },
+  { name: 'Finance',      compliancePct: 42.6, trips: 2876 },
+  { name: 'HR',           compliancePct: 51.4, trips: 1284 },
+  { name: 'Legal',        compliancePct: 56.8, trips: 896  },
+]
+
+export const bySubBuFunction: FunctionComplianceRow[] = [
+  { name: 'Sales – Field',         compliancePct: 22.1, trips: 2841 },
+  { name: 'Sales – Inside',        compliancePct: 34.8, trips: 3001 },
+  { name: 'Ops – Delivery',        compliancePct: 28.4, trips: 2104 },
+  { name: 'Ops – Support',         compliancePct: 37.2, trips: 2114 },
+  { name: 'IT – Engineering',      compliancePct: 36.4, trips: 1842 },
+  { name: 'IT – Infrastructure',   compliancePct: 41.8, trips: 1282 },
+  { name: 'Finance – Controlling', compliancePct: 40.2, trips: 1448 },
+  { name: 'Finance – FP&A',        compliancePct: 46.8, trips: 1428 },
+]
+
+export const riskMatrixData: RiskMatrixData = {
+  riskBubbles,
+  mandateAgents,
+  actionBoard,
+  byBuFunction,
+  bySubBuFunction,
+}

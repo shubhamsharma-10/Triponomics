@@ -137,3 +137,47 @@ export interface ViolationDrilldownData {
   premiumClass:   PremiumClassTabData
   offPolicyHotel: OffPolicyHotelTabData
 }
+
+// ─── Page 5.3 — Risk Matrix & Alerts ─────────────────────────────────────────
+
+export interface RiskBubble {
+  bu:           string
+  violationPct: number   // x-axis: % of trips non-compliant
+  spendAtRisk:  number   // y-axis: ₹ spend at risk (lakhs)
+  tripVolume:   number   // bubble size
+  topViolation: string
+  quadrant:     'critical' | 'monitor-cost' | 'improve-behaviour' | 'compliant'
+}
+
+export interface MandateAgentRow {
+  agent:         string
+  bookings:      number
+  spend:         string
+  compliancePct: number
+  refundRate:    number
+}
+
+export interface ActionRow {
+  priority:       number
+  priorityLevel:  'critical' | 'high' | 'medium'
+  bu:             string
+  issue:          string
+  tripsAffected:  number
+  costImpact:     string
+  action:         string
+  owner:          string
+}
+
+export interface FunctionComplianceRow {
+  name:          string
+  compliancePct: number
+  trips:         number
+}
+
+export interface RiskMatrixData {
+  riskBubbles:       RiskBubble[]
+  mandateAgents:     MandateAgentRow[]
+  actionBoard:       ActionRow[]
+  byBuFunction:      FunctionComplianceRow[]
+  bySubBuFunction:   FunctionComplianceRow[]
+}
