@@ -234,48 +234,13 @@ export const spendSummaryData: SpendSummaryData = {
 // ─── Page 4.2 — Refunds & Cancellations ──────────────────────────────────────
 
 export const refundKPIs: RefundKPI[] = [
-  {
-    id:        'total-refunds',
-    label:     'Total Refunds',
-    value:     '3,021',
-    raw:       3021,
-    severity:  'normal',
-    sublabel:  '3,021 cancellation transactions',
-  },
-  {
-    id:        'refund-value',
-    label:     'Refund Value',
-    value:     '₹5.05L',
-    raw:       505000,
-    severity:  'amber',
-    sublabel:  'Total fare value refunded',
-  },
-  {
-    id:        'refund-rate',
-    label:     'Refund Rate',
-    value:     '17.3%',
-    raw:       17.3,
-    severity:  'amber',
-    sublabel:  '3,021 cancellations of 17,429 tickets',
-  },
-  {
-    id:        'refund-pct-gross',
-    label:     '% of Gross Spend',
-    value:     '12.5%',
-    raw:       12.5,
-    severity:  'amber',
-    sublabel:  '₹5.05L of ₹40.34L gross air spend',
-  },
-  {
-    id:        'penalty-paid',
-    label:     'Penalty Paid',
-    value:     '₹0',
-    raw:       0,
-    severity:  'normal',
-    sublabel:  'No penalty data in demo dataset',
-    note:      'Penalty field is null — will populate from live TMC data',
-  },
+  { id: 'total-refunds',  label: 'Total Refunds',      value: '3,021',  raw: 3021,    severity: 'normal' },
+  { id: 'refund-value',   label: 'Refund Value',        value: '₹5.05L', raw: 505000,  severity: 'amber'  },
+  { id: 'refund-rate',    label: 'Refund Rate',         value: '17.3%',  raw: 17.3,    severity: 'amber'  },
+  { id: 'refund-pct-gross', label: '% of Gross Spend', value: '12.5%',  raw: 12.5,    severity: 'amber'  },
+  { id: 'penalty-paid',   label: 'Penalty Paid',        value: '₹0',     raw: 0,        severity: 'normal', note: 'Penalty data pending from live TMC feed' },
 ]
+
 
 // Monthly refund trend (Jan–Dec 2023)
 export const refundMonthly: RefundMonthPoint[] = [

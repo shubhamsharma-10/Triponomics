@@ -52,7 +52,7 @@ function AirlineBarList({ rows }: { rows: RefundByAirlineRow[] }) {
       })}
       <div className="flex items-center gap-3 mt-1 pt-2 border-t border-sage-border">
         <span className="w-20 shrink-0" />
-        <span className="flex-1 text-xs text-sage-muted">← Volume</span>
+        <span className="flex-1 text-xs text-sage-muted">Volume</span>
         <span className="w-9 shrink-0 text-right text-xs text-sage-muted">Count</span>
         <span className="w-16 shrink-0 text-right text-xs text-sage-muted">Value</span>
         <span className="w-12 shrink-0 text-center text-xs text-sage-muted">Rate%</span>
@@ -304,7 +304,6 @@ export default function RefundsCancellationsPage() {
         {/* Segment split */}
         <ChartWrapper
           title="Refund by Segment"
-          subtitle="Domestic vs International refund rate trend"
         >
           <div className="grid grid-cols-2 gap-3">
             <SegmentCard label="Domestic Refunds"      count={data.bySegment.domCount}  value={data.bySegment.domValue}  icon={CheckCircle2} />
