@@ -22,6 +22,12 @@ import type {
   CreditNoteRow,
   RefundsCancellationsData,
   WaterfallItem,
+  CostCentreKPI,
+  CostCentreRow,
+  CostCentreTrendPoint,
+  ProjectRow,
+  ManagerRow,
+  CostCentreData,
 } from '@/types/finance'
 
 // ─── Page 4.1 — KPI Row (6 cards) ────────────────────────────────────────────
@@ -422,4 +428,111 @@ export const refundsCancellationsData: RefundsCancellationsData = {
   byBU:                refundByBU,
   topCancellers,
   creditNotes:         creditNoteData,
+}
+
+// ─── Page 4.3 — Cost Centre Accountability ───────────────────────────────────
+// Top CCs from data: INDCORPB (₹1.23L) · NFOG7INT (₹1.20L) · UKGCORPP (₹0.88L) · EBTDAINT (₹0.85L)
+
+export const ccKPIs: CostCentreKPI[] = [
+  { id: 'unique-cc',      label: 'Unique Cost Centres',  value: '24',       raw: 24     },
+  { id: 'unique-project', label: 'Unique Project Codes', value: '18',       raw: 18     },
+  { id: 'top-cc-spend',   label: 'Top CC Spend',         value: '₹1.23L',   raw: 123000, sublabel: 'INDCORPB' },
+  { id: 'avg-cc-spend',   label: 'Avg Spend / CC',       value: '₹3.17L',   raw: 317000 },
+]
+
+export const ccTable: CostCentreRow[] = [
+  { code: 'INDCORPB',  bu: 'ABC Services Ltd',     buFunction: 'Operations',  airSpend: 1.23, hotelSpend: 0.84, totalSpend: 2.07, refundRate: 17.3, compliance: 82, reissues: 48 },
+  { code: 'NFOG7INT',  bu: 'ABC Transformation',   buFunction: 'Technology',  airSpend: 1.20, hotelSpend: 0.91, totalSpend: 2.11, refundRate: 19.4, compliance: 74, reissues: 41 },
+  { code: 'UKGCORPP',  bu: 'ABC Services Ltd',     buFunction: 'Sales',       airSpend: 0.88, hotelSpend: 0.62, totalSpend: 1.50, refundRate: 15.1, compliance: 88, reissues: 32 },
+  { code: 'EBTDAINT',  bu: 'ABC Marketing',        buFunction: 'Marketing',   airSpend: 0.85, hotelSpend: 0.54, totalSpend: 1.39, refundRate: 11.5, compliance: 91, reissues: 18 },
+  { code: 'CORPB001',  bu: 'ABC Payment',          buFunction: 'Finance',     airSpend: 0.72, hotelSpend: 0.43, totalSpend: 1.15, refundRate: 13.7, compliance: 79, reissues: 22 },
+  { code: 'INTLSVC2',  bu: 'ABC Services Ltd',     buFunction: 'Operations',  airSpend: 0.68, hotelSpend: 0.38, totalSpend: 1.06, refundRate: 16.2, compliance: 76, reissues: 29 },
+  { code: 'TECHOPS3',  bu: 'ABC Transformation',   buFunction: 'Technology',  airSpend: 0.61, hotelSpend: 0.32, totalSpend: 0.93, refundRate: 18.8, compliance: 71, reissues: 35 },
+  { code: 'MKTGDIG4',  bu: 'ABC Marketing',        buFunction: 'Marketing',   airSpend: 0.54, hotelSpend: 0.28, totalSpend: 0.82, refundRate: 10.2, compliance: 94, reissues: 12 },
+  { code: 'FINCTL5',   bu: 'ABC Payment',          buFunction: 'Finance',     airSpend: 0.47, hotelSpend: 0.24, totalSpend: 0.71, refundRate: 12.4, compliance: 85, reissues: 16 },
+  { code: 'SALEIN6',   bu: 'ABC Services Ltd',     buFunction: 'Sales',       airSpend: 0.42, hotelSpend: 0.20, totalSpend: 0.62, refundRate: 14.9, compliance: 80, reissues: 20 },
+  { code: 'HRINT007',  bu: 'ABC Transformation',   buFunction: 'HR',          airSpend: 0.38, hotelSpend: 0.17, totalSpend: 0.55, refundRate: 9.8,  compliance: 96, reissues: 8  },
+  { code: 'LEGCOMP8',  bu: 'ABC Services Ltd',     buFunction: 'Legal',       airSpend: 0.34, hotelSpend: 0.15, totalSpend: 0.49, refundRate: 8.5,  compliance: 97, reissues: 5  },
+]
+
+// Monthly trend for top 5 CC codes (Jan–Dec 2023)
+const TOP5_CC = ['INDCORPB', 'NFOG7INT', 'UKGCORPP', 'EBTDAINT', 'CORPB001'] as const
+
+export const ccTrendCodes: string[] = [...TOP5_CC]
+
+export const ccTrend: CostCentreTrendPoint[] = [
+  { month: "Jan '23", INDCORPB: 0.098, NFOG7INT: 0.094, UKGCORPP: 0.068, EBTDAINT: 0.065, CORPB001: 0.055 },
+  { month: "Feb '23", INDCORPB: 0.089, NFOG7INT: 0.088, UKGCORPP: 0.062, EBTDAINT: 0.061, CORPB001: 0.051 },
+  { month: "Mar '23", INDCORPB: 0.112, NFOG7INT: 0.108, UKGCORPP: 0.079, EBTDAINT: 0.074, CORPB001: 0.064 },
+  { month: "Apr '23", INDCORPB: 0.101, NFOG7INT: 0.097, UKGCORPP: 0.072, EBTDAINT: 0.069, CORPB001: 0.058 },
+  { month: "May '23", INDCORPB: 0.095, NFOG7INT: 0.092, UKGCORPP: 0.067, EBTDAINT: 0.063, CORPB001: 0.054 },
+  { month: "Jun '23", INDCORPB: 0.108, NFOG7INT: 0.104, UKGCORPP: 0.076, EBTDAINT: 0.072, CORPB001: 0.062 },
+  { month: "Jul '23", INDCORPB: 0.115, NFOG7INT: 0.111, UKGCORPP: 0.082, EBTDAINT: 0.077, CORPB001: 0.067 },
+  { month: "Aug '23", INDCORPB: 0.109, NFOG7INT: 0.105, UKGCORPP: 0.077, EBTDAINT: 0.073, CORPB001: 0.063 },
+  { month: "Sep '23", INDCORPB: 0.118, NFOG7INT: 0.114, UKGCORPP: 0.085, EBTDAINT: 0.080, CORPB001: 0.070 },
+  { month: "Oct '23", INDCORPB: 0.128, NFOG7INT: 0.124, UKGCORPP: 0.092, EBTDAINT: 0.087, CORPB001: 0.076 },
+  { month: "Nov '23", INDCORPB: 0.121, NFOG7INT: 0.117, UKGCORPP: 0.087, EBTDAINT: 0.082, CORPB001: 0.071 },
+  { month: "Dec '23", INDCORPB: 0.125, NFOG7INT: 0.121, UKGCORPP: 0.090, EBTDAINT: 0.085, CORPB001: 0.074 },
+]
+
+export const projectTable: ProjectRow[] = [
+  { code: 'JISCMINDIN', bu: 'ABC Services Ltd',   trips: 473, spend: 1.54, domPct: 78, intlPct: 22, refundRate: 16.8 },
+  { code: 'INDCORPBOP', bu: 'ABC Services Ltd',   trips: 464, spend: 1.49, domPct: 82, intlPct: 18, refundRate: 17.1 },
+  { code: 'JIHGOINDIN', bu: 'ABC Transformation', trips: 462, spend: 1.47, domPct: 65, intlPct: 35, refundRate: 19.3 },
+  { code: 'EVMDAINDIN', bu: 'ABC Transformation', trips: 450, spend: 1.42, domPct: 70, intlPct: 30, refundRate: 18.5 },
+  { code: 'MKTGQ1INT',  bu: 'ABC Marketing',      trips: 312, spend: 0.98, domPct: 45, intlPct: 55, refundRate: 11.2 },
+  { code: 'TECHINT22',  bu: 'ABC Transformation', trips: 298, spend: 0.94, domPct: 60, intlPct: 40, refundRate: 20.1 },
+  { code: 'PAYOPS03',   bu: 'ABC Payment',         trips: 284, spend: 0.89, domPct: 88, intlPct: 12, refundRate: 13.4 },
+  { code: 'SALENFR4',   bu: 'ABC Services Ltd',   trips: 267, spend: 0.84, domPct: 72, intlPct: 28, refundRate: 15.6 },
+  { code: 'HRGLOBAL5',  bu: 'ABC Transformation', trips: 241, spend: 0.76, domPct: 55, intlPct: 45, refundRate: 9.8  },
+  { code: 'LEGCORP6',   bu: 'ABC Services Ltd',   trips: 218, spend: 0.69, domPct: 90, intlPct: 10, refundRate: 8.2  },
+]
+
+export const managerData: ManagerRow[] = [
+  {
+    gmc: 'Vikram Anand',
+    teamMembers: 12, totalSpend: 2.84, hotelNights: 186, compliance: 78,
+    reports: [
+      { name: 'Rajesh Kumar',  spend: 0.52, nights: 34, compliance: 72 },
+      { name: 'Priya Sharma',  spend: 0.48, nights: 31, compliance: 65 },
+      { name: 'Amit Singh',    spend: 0.44, nights: 29, compliance: 81 },
+      { name: 'Neha Gupta',    spend: 0.38, nights: 24, compliance: 88 },
+    ],
+  },
+  {
+    gmc: 'Shalini Mehta',
+    teamMembers: 9, totalSpend: 2.21, hotelNights: 144, compliance: 85,
+    reports: [
+      { name: 'Sunita Reddy',  spend: 0.41, nights: 27, compliance: 84 },
+      { name: 'Vikram Mehta',  spend: 0.38, nights: 25, compliance: 79 },
+      { name: 'Deepa Nair',    spend: 0.34, nights: 22, compliance: 92 },
+    ],
+  },
+  {
+    gmc: 'Arun Krishnan',
+    teamMembers: 8, totalSpend: 1.87, hotelNights: 122, compliance: 91,
+    reports: [
+      { name: 'Arjun Patel',   spend: 0.36, nights: 24, compliance: 90 },
+      { name: 'Kavitha Iyer',  spend: 0.31, nights: 20, compliance: 95 },
+      { name: 'Ravi K',        spend: 0.27, nights: 17, compliance: 88 },
+    ],
+  },
+  {
+    gmc: 'Pooja Nambiar',
+    teamMembers: 7, totalSpend: 1.56, hotelNights: 102, compliance: 93,
+    reports: [
+      { name: 'Meena Gupta',   spend: 0.29, nights: 19, compliance: 96 },
+      { name: 'Anand Pillai',  spend: 0.26, nights: 17, compliance: 91 },
+      { name: 'Divya Rao',     spend: 0.23, nights: 15, compliance: 93 },
+    ],
+  },
+]
+
+export const costCentreData: CostCentreData = {
+  kpis:       ccKPIs,
+  table:      ccTable,
+  trendTop5:  ccTrend,
+  trendCodes: ccTrendCodes,
+  projects:   projectTable,
+  managers:   managerData,
 }

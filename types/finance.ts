@@ -178,3 +178,62 @@ export interface RefundsCancellationsData {
   }
 }
 
+// ─── Page 4.3 — Cost Centre Accountability ───────────────────────────────────
+
+export interface CostCentreKPI {
+  id:       string
+  label:    string
+  value:    string
+  raw:      number
+  sublabel?: string
+}
+
+export interface CostCentreRow {
+  code:         string
+  bu:           string
+  buFunction:   string
+  airSpend:     number   // Lakhs
+  hotelSpend:   number
+  totalSpend:   number
+  refundRate:   number   // %
+  compliance:   number   // %
+  reissues:     number
+}
+
+export interface CostCentreTrendPoint {
+  month:        string
+  [ccCode: string]: number | string  // dynamic keys per top-5 CC
+}
+
+export interface ProjectRow {
+  code:        string
+  bu:          string
+  trips:       number
+  spend:       number   // Lakhs
+  domPct:      number   // %
+  intlPct:     number   // %
+  refundRate:  number   // %
+}
+
+export interface ManagerRow {
+  gmc:          string   // GMC1 manager name
+  teamMembers:  number
+  totalSpend:   number   // Lakhs
+  hotelNights:  number
+  compliance:   number   // %
+  reports:      Array<{
+    name:        string
+    spend:       number
+    nights:      number
+    compliance:  number
+  }>
+}
+
+export interface CostCentreData {
+  kpis:         CostCentreKPI[]
+  table:        CostCentreRow[]
+  trendTop5:    CostCentreTrendPoint[]
+  trendCodes:   string[]            // ordered list of the 5 CC codes in trendTop5
+  projects:     ProjectRow[]
+  managers:     ManagerRow[]
+}
