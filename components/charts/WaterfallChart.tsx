@@ -11,17 +11,11 @@ import {
   Cell,
   ReferenceLine,
 } from "recharts"
-import { CHART_COLORS } from "@/lib/utils/constants"
-
-interface WaterfallItem {
-  name:  string
-  value: number      // positive = add, negative = deduct
-  type:  'start' | 'add' | 'deduct' | 'total'
-  label: string      // formatted display label
-}
+import { CHART_COLORS }   from "@/lib/utils/constants"
+import type { WaterfallItem } from "@/types/finance"
 
 interface WaterfallChartProps {
-  data:   WaterfallItem[]
+  data:    WaterfallItem[]
   height?: number
 }
 
@@ -109,5 +103,3 @@ export function WaterfallChart({ data, height = 280 }: WaterfallChartProps) {
     </ResponsiveContainer>
   )
 }
-
-export type { WaterfallItem }

@@ -21,6 +21,7 @@ import type {
   TopCancellerRow,
   CreditNoteRow,
   RefundsCancellationsData,
+  WaterfallItem,
 } from '@/types/finance'
 
 // ─── Page 4.1 — KPI Row (6 cards) ────────────────────────────────────────────
@@ -389,23 +390,36 @@ export const creditNoteData = {
   ] as CreditNoteRow[],
 }
 
-// Waterfall data for the refund bridge chart
-export const refundWaterfallData = [
-  { name: 'Gross Air Spend', value:  40.34, type: 'start'  as const, label: '₹40.34L (17,429 tickets)' },
-  { name: 'Refunds Recovered', value: -5.05, type: 'deduct' as const, label: '−₹5.05L (3,021 cancellations)' },
-  { name: 'Penalty / Charges', value:  0,    type: 'add'    as const, label: '₹0 (data gap — PENALTY field null)' },
-  { name: 'Net Air Spend',   value:  35.29, type: 'total'  as const, label: '₹35.29L net after refunds' },
+// Waterfall bridge: Gross → Refunds → Penalty → Net
+export const refundWaterfallData: WaterfallItem[] = [
+  { name: 'Gross Air Spend',   value:  40.34, type: 'start',  label: '₹40.34L (17,429 tickets)'        },
+  { name: 'Refunds Recovered', value:  -5.05, type: 'deduct', label: '−₹5.05L (3,021 cancellations)'   },
+  { name: 'Penalty / Charges', value:   0,    type: 'add',    label: '₹0 — Penalty field null in demo'  },
+  { name: 'Net Air Spend',     value:  35.29, type: 'total',  label: '₹35.29L net after refunds'        },
+]
+
+export const refundWaterfallAnnotation =
+  '₹5.05L recovered from 3,021 cancellations · Penalty = ₹0 (data gap)'
+
+export const refundWaterfallLegend: Array<{ color: string; label: string }> = [
+  { color: CHART_COLORS.tertiary,  label: 'Starting amount'      },
+  { color: CHART_COLORS.secondary, label: 'Recovered (positive)' },
+  { color: CHART_COLORS.danger,    label: 'Added cost'           },
+  { color: CHART_COLORS.primary,   label: 'Net total'            },
 ]
 
 // ─── Aggregated export for useRefundsCancellations hook ───────────────────────
 
 export const refundsCancellationsData: RefundsCancellationsData = {
-  kpis:               refundKPIs,
-  monthly:            refundMonthly,
+  kpis:                refundKPIs,
+  monthly:             refundMonthly,
   cancellationSankey,
-  byAirline:          refundByAirline,
-  bySegment:          refundBySegment,
-  byBU:               refundByBU,
+  waterfallData:       refundWaterfallData,
+  waterfallAnnotation: refundWaterfallAnnotation,
+  waterfallLegend:     refundWaterfallLegend,
+  byAirline:           refundByAirline,
+  bySegment:           refundBySegment,
+  byBU:                refundByBU,
   topCancellers,
-  creditNotes:        creditNoteData,
+  creditNotes:         creditNoteData,
 }

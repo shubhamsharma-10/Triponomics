@@ -146,10 +146,21 @@ export interface CreditNoteRow {
   pendingValue: number
 }
 
+// Inline so mock / hook can use without a circular component import
+export interface WaterfallItem {
+  name:  string
+  value: number   // positive = add, negative = deduct
+  type:  'start' | 'add' | 'deduct' | 'total'
+  label: string   // formatted display label
+}
+
 export interface RefundsCancellationsData {
   kpis:               RefundKPI[]
   monthly:            RefundMonthPoint[]
   cancellationSankey: SpendSankeyData
+  waterfallData:      WaterfallItem[]
+  waterfallAnnotation: string
+  waterfallLegend:    Array<{ color: string; label: string }>
   byAirline:          RefundByAirlineRow[]
   bySegment: {
     domCount:  number
@@ -166,3 +177,4 @@ export interface RefundsCancellationsData {
     byAirline:     CreditNoteRow[]
   }
 }
+

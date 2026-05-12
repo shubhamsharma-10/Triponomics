@@ -206,25 +206,10 @@ export default function RefundsCancellationsPage() {
           title="Refund Waterfall"
           subtitle="Gross spend → refunds recovered → penalty → net spend"
         >
-          <p className="text-xs text-sage-muted mb-3">
-            ₹5.05L recovered from 3,021 cancellations · Penalty = ₹0 (data gap)
-          </p>
-          <WaterfallChart
-            data={data.kpis.length > 0 ? [
-              { name: 'Gross Air Spend',    value:  40.34, type: 'start',  label: '₹40.34L (17,429 tickets)' },
-              { name: 'Refunds Recovered',  value:  -5.05, type: 'deduct', label: '−₹5.05L (3,021 refunds)' },
-              { name: 'Penalty / Charges',  value:  0,     type: 'add',    label: '₹0 (PENALTY field null)' },
-              { name: 'Net Air Spend',      value:  35.29, type: 'total',  label: '₹35.29L net' },
-            ] : []}
-            height={260}
-          />
+          <p className="text-xs text-sage-muted mb-3">{data.waterfallAnnotation}</p>
+          <WaterfallChart data={data.waterfallData} height={260} />
           <div className="flex items-center gap-4 mt-2 flex-wrap">
-            {[
-              { color: CHART_COLORS.tertiary,  label: 'Starting amount' },
-              { color: CHART_COLORS.secondary, label: 'Recovered (positive)' },
-              { color: CHART_COLORS.danger,    label: 'Added cost' },
-              { color: CHART_COLORS.primary,   label: 'Net total' },
-            ].map(l => (
+            {data.waterfallLegend.map(l => (
               <span key={l.label} className="flex items-center gap-1 text-xs text-sage-mid">
                 <span className="inline-block w-2.5 h-2.5 rounded-sm" style={{ background: l.color }} />
                 {l.label}
