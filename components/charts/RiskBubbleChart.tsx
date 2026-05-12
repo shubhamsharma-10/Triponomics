@@ -15,9 +15,9 @@ import {
 import { CHART_COLORS } from "@/lib/utils/constants"
 import type { RiskBubble } from "@/types/compliance"
 
-// Quadrant threshold lines
-const X_THRESHOLD = 75   // % violation rate
-const Y_THRESHOLD = 15   // ₹L spend at risk
+// Default quadrant threshold lines (overridable via props)
+const DEFAULT_X_THRESHOLD = 75   // % violation rate
+const DEFAULT_Y_THRESHOLD = 15   // ₹L spend at risk
 
 const BUBBLE_COLORS: Record<RiskBubble['quadrant'], string> = {
   'critical':           CHART_COLORS.danger,
@@ -109,10 +109,14 @@ function CustomTooltip({ active, payload }: {
 }
 
 interface RiskBubbleChartProps {
-  data: RiskBubble[]
+  data:        RiskBubble[]
+  xThreshold?: number   // default 75 — % violation rate divider
+  yThreshold?: number   // default 15 — ₹L spend-at-risk divider
 }
 
-export function RiskBubbleChart({ data }: RiskBubbleChartProps) {
+export function RiskBubbleChart({ data, xThreshold, yThreshold }: RiskBubbleChartProps) {
+  const X_THRESHOLD = xThreshold ?? DEFAULT_X_THRESHOLD
+  const Y_THRESHOLD = yThreshold ?? DEFAULT_Y_THRESHOLD
   const maxY = Math.ceil(Math.max(...data.map(d => d.spendAtRisk)) * 1.25)
 
   return (

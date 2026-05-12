@@ -562,3 +562,93 @@ export interface HotelGeographyData {
   isLoading:     boolean
   isError:       boolean
 }
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// Executive Overview — Programme Command Center
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export interface ProgrammeHealthCard {
+  id:          string
+  label:       string
+  value:       number
+  formatted:   string
+  delta:       number | null
+  deltaLabel:  string | null
+  deltaInverse: boolean        // true = rising is bad (e.g. refund rate)
+  sublabel:    string
+  status:      StatusColor
+  drilldown:   string | null
+  preFilter:   PreFilter | null
+}
+
+export interface AnomalyAlert {
+  id:        string
+  severity:  AlertSeverity
+  title:     string
+  detail:    string
+  module:    'Air' | 'Hotel' | 'Finance' | 'Compliance' | 'System'
+  drilldown: string
+  preFilter: PreFilter
+}
+
+export interface SavingsWaterfallSummary {
+  currentSpend:   number
+  optimisedSpend: number
+  totalSavings:   number
+}
+
+export interface SavingsLever {
+  id:            string
+  icon:          string        // Lucide icon name
+  label:         string
+  description:   string
+  savingsINR:    number
+  tripsAffected: number
+  compliancePct: number
+  drilldown:     string
+  preFilter:     PreFilter
+}
+
+export interface BuRiskBubble {
+  bu:            string
+  compliancePct: number
+  spendINR:      number
+  tripCount:     number
+  topViolation:  string
+  riskZone:      RiskZone
+  drilldown:     string
+  preFilter:     PreFilter
+}
+
+export interface CrossModuleInsight {
+  id:      string
+  icon:    string
+  type:    InsightType
+  title:   string
+  body:    string
+  sources: string[]
+  actions: Array<{ label: string; drilldown: string; preFilter: PreFilter }>
+}
+
+export interface SpendPulseItem {
+  id:        string
+  label:     string
+  unit:      'INR' | 'percent' | 'count'
+  current:   number
+  delta:     number
+  status:    StatusColor
+  drilldown: string
+  points:    number[]   // exactly 6 values — last 6 months
+}
+
+export interface OverviewData {
+  healthCards:      ProgrammeHealthCard[]
+  anomalyAlerts:    AnomalyAlert[]
+  savingsWaterfall: SavingsWaterfallSummary
+  savingsLevers:    SavingsLever[]
+  riskBubbles:      BuRiskBubble[]
+  insights:         CrossModuleInsight[]
+  spendPulse:       SpendPulseItem[]
+  isLoading:        boolean
+  isError:          boolean
+}
